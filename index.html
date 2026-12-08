@@ -360,6 +360,53 @@
 </div>
 <div class="toast liquid-glass-strong" id="toast" role="status"><span id="toastTxt"></span><button id="toastOpen">장바구니 보기</button></div>
 
+<!-- ============ 배경 음악 플레이어 ============ -->
+<style>
+  .bgm{position:fixed;right:18px;bottom:18px;z-index:55;width:min(380px,calc(100% - 36px));border-radius:1.4rem;padding:.75rem .9rem .7rem;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .8rem;align-items:center;transition:transform .5s cubic-bezier(.16,1,.3,1),opacity .4s}
+  .bgm.min{grid-template-columns:auto minmax(0,1fr)}
+  .bgm .pp{width:44px;height:44px;border-radius:9999px;background:#fff;color:#0a0d14;display:flex;align-items:center;justify-content:center;grid-row:span 2;transition:transform .2s}
+  .bgm .pp:hover{transform:scale(1.06)}.bgm .pp:active{transform:scale(.94)}
+  .bgm .pp svg{width:18px;height:18px;fill:currentColor;stroke:none}
+  .bgm .meta{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;min-width:0}
+  .bgm .ttl{display:flex;align-items:center;gap:.5rem;min-width:0}
+  .bgm .ttl b{font-weight:500;font-size:.92rem;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bgm .ttl small{font-family:'Pretendard';font-size:.7rem;color:rgba(255,255,255,.5);white-space:nowrap}
+  .bgm .tm{font-size:.7rem;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .eq{display:inline-flex;gap:2px;align-items:flex-end;height:12px;flex-shrink:0}
+  .eq i{width:2px;height:30%;background:rgba(255,255,255,.8);border-radius:1px}
+  .bgm.playing .eq i{animation:eq 1s ease-in-out infinite}
+  .eq i:nth-child(2){animation-delay:-.3s!important}.eq i:nth-child(3){animation-delay:-.6s!important}
+  @keyframes eq{0%,100%{height:25%}50%{height:100%}}
+  .wave{position:relative;height:30px;cursor:pointer;touch-action:none}
+  .wave svg{position:absolute;inset:0;width:100%;height:100%}
+  .wave .done{position:absolute;inset:0;overflow:hidden;width:0}
+  .wave .done svg{width:var(--ww,100%)}
+  .wave .head{position:absolute;top:2px;bottom:2px;width:2px;border-radius:2px;background:#fff;left:0;box-shadow:0 0 10px rgba(255,255,255,.7)}
+  .bgm .row2{display:flex;align-items:center;gap:.5rem}
+  .bgm .row2 .wave{flex:1}
+  .bgm .nx{width:30px;height:30px;border-radius:9999px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);flex-shrink:0}
+  .bgm .nx:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .bgm .nx svg{width:14px;height:14px}
+  body.home .right .features{margin-bottom:96px}
+  @media(max-width:600px){.bgm{right:10px;bottom:10px;width:calc(100% - 20px);padding:.6rem .7rem}.bgm .pp{width:40px;height:40px}}
+</style>
+<div class="bgm liquid-glass-strong" id="bgm" role="region" aria-label="배경 음악">
+  <button class="pp" id="bgmPlay" aria-label="배경 음악 재생"><svg id="bgmIco" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></svg></button>
+  <div class="meta">
+    <div class="ttl"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><b id="bgmTitle">From Aero Space</b><small id="bgmSub">Track 1 / 2</small></div>
+    <span class="tm" id="bgmTime">0:00 / 3:00</span>
+  </div>
+  <div class="row2">
+    <div class="wave" id="bgmWave" role="slider" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+      <svg id="bgmW0" preserveAspectRatio="none"></svg>
+      <div class="done" id="bgmDone"><svg id="bgmW1" preserveAspectRatio="none"></svg></div>
+      <span class="head" id="bgmHead"></span>
+    </div>
+    <button class="nx" id="bgmNext" aria-label="다음 곡"><svg class="i"><use href="#i-arrow"/></svg></button>
+  </div>
+  <audio id="bgmAudio" preload="metadata"></audio>
+</div>
+
 <!-- ============ 히어로 ============ -->
 <style>
   .wrap{position:relative;z-index:10;display:flex;min-height:100vh}
@@ -1119,6 +1166,51 @@
     };
     A.play().catch(()=>{});requestAnimationFrame(frame);
     document.addEventListener('visibilitychange',()=>{if(!document.hidden)A.play().catch(()=>{})});
+  }
+
+  // ---------- 배경 음악: 두 곡을 번갈아 끝없이 반복 ----------
+  {
+    const TRACKS=[{src:'assets/bgm/from-aero-space-1.mp3',peaks:[0.08, 0.51, 0.85, 0.8, 0.69, 0.82, 0.85, 0.69, 0.54, 0.86, 0.82, 0.66, 0.69, 0.88, 0.78, 0.78, 0.84, 0.89, 0.76, 0.73, 0.84, 0.74, 0.74, 0.83, 0.87, 0.75, 0.71, 0.82, 0.85, 0.72, 0.7, 0.98, 0.88, 0.82, 0.88, 0.92, 0.85, 0.91, 0.94, 0.85, 0.84, 0.87, 0.94, 0.91, 0.91, 0.91, 0.94, 0.9, 0.93, 0.95, 0.91, 0.97, 0.96, 1.0, 0.86, 0.72, 0.71, 0.53, 0.45, 0.43, 0.82, 0.85, 0.9, 0.86, 0.92, 0.89, 0.93, 0.89, 0.88, 0.93, 0.9, 0.92, 0.9, 0.94, 0.92, 0.89, 0.91, 0.93, 0.92, 0.92, 0.97, 0.95, 0.94, 0.9, 0.78, 0.78, 0.56, 0.54, 0.4, 0.67, 0.67, 0.7, 0.7, 0.68, 0.62, 0.28]},{src:'assets/bgm/from-aero-space-2.mp3',peaks:[0.09, 0.32, 0.81, 0.8, 0.67, 0.77, 0.83, 0.55, 0.38, 0.65, 0.65, 0.49, 0.72, 0.77, 0.57, 0.48, 0.68, 0.76, 0.74, 0.73, 0.82, 0.71, 0.79, 0.73, 0.66, 0.68, 0.72, 0.82, 0.73, 0.61, 0.53, 0.93, 0.85, 0.87, 0.88, 0.81, 0.79, 0.73, 0.77, 0.8, 0.81, 0.82, 0.84, 0.79, 0.79, 0.83, 0.9, 0.88, 0.79, 0.78, 0.78, 0.79, 0.79, 0.85, 0.69, 0.68, 0.62, 0.46, 0.43, 0.36, 0.75, 0.81, 0.86, 0.84, 0.89, 0.87, 0.82, 0.88, 0.92, 0.87, 0.88, 0.86, 0.87, 0.91, 0.88, 0.97, 1.0, 0.92, 0.98, 0.94, 0.96, 0.97, 0.96, 0.84, 0.56, 0.54, 0.74, 0.63, 0.62, 0.78, 0.68, 0.68, 0.56, 0.36, 0.14, 0.06]}];
+    const au=$('bgmAudio'),box=$('bgm'),wave=$('bgmWave'),done=$('bgmDone'),head=$('bgmHead');
+    const VOL=0.55,PREF='aerospace-bgm';
+    let ti=0,want=false,fadeRaf=0;
+    try{ti=+(localStorage.getItem(PREF+'-track')||0)%TRACKS.length}catch(e){}
+    const bars=pk=>{const n=pk.length,g=1.4,w=(400-g*(n-1))/n;return pk.map((v,i)=>{const h=Math.max(2,v*26);return `<rect x="${(i*(w+g)).toFixed(2)}" y="${(15-h/2).toFixed(2)}" width="${w.toFixed(2)}" height="${h.toFixed(2)}" rx="${(w/2).toFixed(2)}"/>`}).join('')};
+    const drawWave=()=>{const b=bars(TRACKS[ti].peaks);
+      $('bgmW0').setAttribute('viewBox','0 0 400 30');$('bgmW1').setAttribute('viewBox','0 0 400 30');
+      $('bgmW0').innerHTML=`<g fill="rgba(255,255,255,.22)">${b}</g>`;$('bgmW1').innerHTML=`<g fill="#fff">${b}</g>`};
+    const fmt=t=>isFinite(t)?`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`:'0:00';
+    const load=i=>{ti=i;au.src=TRACKS[i].src;$('bgmSub').textContent=`Track ${i+1} / ${TRACKS.length}`;drawWave();progress();try{localStorage.setItem(PREF+'-track',i)}catch(e){}};
+    const progress=()=>{const d=au.duration||180,k=Math.min(1,(au.currentTime||0)/d);
+      done.style.width=(k*100)+'%';head.style.left=`calc(${k*100}% - 1px)`;wave.setAttribute('aria-valuenow',Math.round(k*100));
+      $('bgmTime').textContent=`${fmt(au.currentTime)} / ${fmt(au.duration||180)}`};
+    const sizeDone=()=>done.querySelector('svg').style.width=wave.clientWidth+'px';
+    new ResizeObserver(sizeDone).observe(wave);
+    const fadeTo=(v,ms,cb)=>{cancelAnimationFrame(fadeRaf);const s0=au.volume,t0=performance.now();
+      const st=n=>{const k=Math.min(1,Math.max(0,(n-t0)/ms));au.volume=Math.min(1,Math.max(0,s0+(v-s0)*k));if(k<1)fadeRaf=requestAnimationFrame(st);else cb&&cb()};fadeRaf=requestAnimationFrame(st)};
+    const setUI=on=>{box.classList.toggle('playing',on);$('bgmIco').innerHTML=on?'<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>':'<polygon points="7 4 20 12 7 20"/>';
+      $('bgmPlay').setAttribute('aria-label',on?'배경 음악 일시정지':'배경 음악 재생')};
+    const play=()=>{want=true;au.volume=0;au.play().then(()=>{setUI(true);fadeTo(VOL,1800)}).catch(()=>{want=false;setUI(false)});try{localStorage.setItem(PREF,'on')}catch(e){}};
+    const pause=()=>{want=false;setUI(false);fadeTo(0,600,()=>au.pause());try{localStorage.setItem(PREF,'off')}catch(e){}};
+    $('bgmPlay').addEventListener('click',e=>{e.stopPropagation();(au.paused||!want)?play():pause()});
+    const next=()=>{const playing=want;fadeTo(0,500,()=>{load((ti+1)%TRACKS.length);if(playing){au.play().then(()=>fadeTo(VOL,1500)).catch(()=>{})}})};
+    $('bgmNext').addEventListener('click',e=>{e.stopPropagation();next()});
+    au.addEventListener('ended',()=>{load((ti+1)%TRACKS.length);if(want)au.play().then(()=>fadeTo(VOL,1200)).catch(()=>{})});  // 두 곡을 번갈아 무한 반복
+    au.addEventListener('timeupdate',progress);au.addEventListener('loadedmetadata',progress);
+    const seek=e=>{const r=wave.getBoundingClientRect(),k=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));if(au.duration){au.currentTime=k*au.duration;progress()}};
+    let drag=false;
+    wave.addEventListener('pointerdown',e=>{drag=true;wave.setPointerCapture(e.pointerId);seek(e)});
+    wave.addEventListener('pointermove',e=>{if(drag)seek(e)});
+    wave.addEventListener('pointerup',()=>drag=false);
+    wave.addEventListener('keydown',e=>{if(!au.duration)return;if(e.key==='ArrowRight')au.currentTime=Math.min(au.duration,au.currentTime+5);else if(e.key==='ArrowLeft')au.currentTime=Math.max(0,au.currentTime-5);else return;e.preventDefault();progress()});
+    load(ti);
+    // 브라우저는 소리 자동재생을 막으므로, 방문자의 첫 클릭·키 입력 때 서서히 시작 (끄고 나갔던 방문자는 제외)
+    let off=false;try{off=localStorage.getItem(PREF)==='off'}catch(e){}
+    if(!off){au.volume=0;au.play().then(()=>{want=true;setUI(true);fadeTo(VOL,2500)}).catch(()=>{
+      const kick=e=>{if(e.target.closest&&e.target.closest('#bgm'))return;if(!want&&au.paused)play();rm()};
+      const rm=()=>['pointerdown','keydown'].forEach(t=>removeEventListener(t,kick,true));
+      ['pointerdown','keydown'].forEach(t=>addEventListener(t,kick,true));
+    })}
   }
 
   addEventListener('hashchange',go);
