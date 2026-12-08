@@ -29,9 +29,8 @@
   /* 배경 영상 — 녹색을 빼고 은색 톤으로 */
   .bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#04060b}
   .bg .cam{position:absolute;inset:0;will-change:transform;transform:translateZ(0)}
-  .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:1}
-  .bg video.on{opacity:1}
-  .bg video.front{z-index:2;transition:opacity .45s ease}
+  .bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .bg video.bgv{position:absolute;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
   .bg::after{content:"";position:absolute;inset:0;background:rgba(6,12,28,.12)}
   .bg::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 120% 90% at 50% 40%,transparent 55%,rgba(2,5,14,.4) 100%)}
 
@@ -59,7 +58,7 @@
 <body>
 
 <div class="progress" id="progress"></div>
-<div class="bg" id="bg"><div class="cam" id="cam"><video class="bgv on front" autoplay muted playsinline preload="auto" src="assets/hero.mp4"></video><video class="bgv" muted playsinline preload="auto" src="assets/hero.mp4" aria-hidden="true"></video></div></div>
+<div class="bg" id="bg"><div class="cam" id="cam"><canvas id="bgc" aria-hidden="true"></canvas></div><video class="bgv" autoplay muted playsinline preload="auto" src="assets/hero.mp4" aria-hidden="true"></video><video class="bgv" muted playsinline preload="auto" src="assets/hero.mp4" aria-hidden="true"></video></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="logo" viewBox="0 0 64 64">
@@ -1092,22 +1091,34 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cartEl.classList.contains('open')){e.stopImmediatePropagation();closeCart()}},true);
   paint();
 
+  // 배경: 영상 두 개를 캔버스에 번갈아 그려 끊김·회색 번쩍임 없이 반복
   {
-    let [A,B]=document.querySelectorAll('#cam video'),busyV=false;
-    const step=()=>{
-      if(!busyV&&A.duration&&A.currentTime>A.duration-0.55){
-        busyV=true;B.currentTime=0;
-        const fadeIn=()=>{ // 새 영상의 첫 장면이 실제로 그려진 뒤에만 위에서 서서히 덮음
-          A.classList.remove('front');B.classList.add('front');
-          requestAnimationFrame(()=>B.classList.add('on'));
-          setTimeout(()=>{A.classList.remove('on');A.pause();[A,B]=[B,A];busyV=false},520);
-        };
-        B.play().then(()=>{B.requestVideoFrameCallback?B.requestVideoFrameCallback(()=>fadeIn()):setTimeout(fadeIn,60)})
-          .catch(()=>{A.currentTime=0;busyV=false});
-      }
-      requestAnimationFrame(step);
+    const cv=document.getElementById('bgc'),cx=cv.getContext('2d',{alpha:false});
+    let [A,B]=document.querySelectorAll('#bg video.bgv'),fading=false,fadeT=0;
+    const FADE=450;
+    const size=()=>{const d=Math.min(devicePixelRatio||1,1.5),w=Math.min(innerWidth*d,2200);cv.width=Math.round(w);cv.height=Math.round(w*innerHeight/innerWidth)};
+    size();addEventListener('resize',size);
+    cx.fillStyle='#04060b';cx.fillRect(0,0,cv.width,cv.height);
+    const draw=(v,a)=>{
+      if(v.readyState<2||!v.videoWidth)return false;
+      const W=cv.width,H=cv.height,r=Math.max(W/v.videoWidth,H/v.videoHeight),w=v.videoWidth*r,h=v.videoHeight*r;
+      cx.globalAlpha=a;cx.drawImage(v,(W-w)/2,(H-h)/2,w,h);cx.globalAlpha=1;return true;
     };
-    A.play().catch(()=>{});requestAnimationFrame(step);
+    const frame=now=>{
+      if(!fading&&A.duration&&A.currentTime>A.duration-0.55){
+        fading=true;fadeT=0;B.currentTime=0;B.play().catch(()=>{});
+      }
+      draw(A,1);                                   // 준비 안 됐으면 이전 장면이 그대로 남음
+      if(fading&&B.readyState>=2&&B.currentTime>0.02){
+        if(!fadeT)fadeT=now;
+        const k=Math.min(1,(now-fadeT)/FADE),e=k*k*(3-2*k);
+        draw(B,e);
+        if(k>=1){A.pause();[A,B]=[B,A];fading=false}
+      }
+      requestAnimationFrame(frame);
+    };
+    A.play().catch(()=>{});requestAnimationFrame(frame);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)A.play().catch(()=>{})});
   }
 
   addEventListener('hashchange',go);
