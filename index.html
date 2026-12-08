@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AERO SPACE</title>
+<meta name="claude:search" content="Corporate website for an industrial drone company built around DJI enterprise aircraft. A dark cinematic night drone video sits behind liquid glass panels, in navy blue tones, with separate company, business, aircraft and contact pages that cross-fade without interrupting the video. Dark grayscale glassmorphism site with a menu overlay." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@1,8..60,400;1,8..60,500&display=swap" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
+<style>
+  /* VOICE: 정밀하고 차분한 산업 기업 — 과장 없이 신뢰감
+     IDEA: 궤도에서 내려다보는 관제 화면, 유리 패널 너머의 은빛 지구
+     PICTURE: 흑백 처리한 지구 궤도 영상 전체 배경
+     COLOUR/TYPE: 그레이스케일만, Poppins + Source Serif 4 이탤릭 + Pretendard(한글)
+     LAYOUT: 2분할 히어로 → 회사소개 → 사업 → 기체 구매 → 오시는 길 → 푸터 */
+  :root{--radius:1rem;--bg:0 0% 4%;--fg:0 0% 100%}
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-padding-top:84px}
+  body{font-family:'Poppins','Pretendard',system-ui,sans-serif;color:#fff;background:hsl(var(--bg));-webkit-font-smoothing:antialiased;overflow-x:clip;line-height:1.6;word-break:keep-all}
+  h1,h2,h3,h4{font-weight:500}
+  em,.serif{font-family:'Source Serif 4',Georgia,serif;font-style:italic;font-weight:400}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+  svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+  :focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:3px}
+
+  /* 배경 영상 — 녹색을 빼고 은색 톤으로 */
+  .bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,hsl(0 0% 24%),hsl(0 0% 4%) 70%)}
+  .bg .cam{position:absolute;inset:0;will-change:transform;transform:translateZ(0)}
+  .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s linear}
+  .bg video.on{opacity:1}
+  .bg::after{content:"";position:absolute;inset:0;background:rgba(6,12,28,.12)}
+  .bg::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 120% 90% at 50% 40%,transparent 55%,rgba(2,5,14,.4) 100%)}
+
+  .liquid-glass,.liquid-glass-strong{background:rgba(255,255,255,0.01);background-blend-mode:luminosity;border:none;position:relative;overflow:hidden}
+  @property --gk{syntax:'<number>';inherits:true;initial-value:1}
+  .liquid-glass{-webkit-backdrop-filter:blur(calc(4px * var(--gk)));backdrop-filter:blur(calc(4px * var(--gk)));box-shadow:inset 0 1px 1px rgba(255,255,255,0.1)}
+  .liquid-glass-strong{-webkit-backdrop-filter:blur(calc(28px * var(--gk)));backdrop-filter:blur(calc(28px * var(--gk)));box-shadow:4px 4px 4px rgba(0,0,0,0.05),inset 0 1px 1px rgba(255,255,255,0.15)}
+  .liquid-glass::before,.liquid-glass-strong::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.4px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,0.45) 0%,rgba(255,255,255,0.15) 20%,transparent 40%,transparent 60%,rgba(255,255,255,0.15) 80%,rgba(255,255,255,0.45) 100%);
+    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0);mask-composite:exclude}
+  .liquid-glass-strong::before{background:linear-gradient(180deg,rgba(255,255,255,0.5) 0%,rgba(255,255,255,0.2) 20%,transparent 40%,transparent 60%,rgba(255,255,255,0.2) 80%,rgba(255,255,255,0.5) 100%)}
+
+  .hov{transition:transform .25s ease}.hov:hover{transform:scale(1.05)}.hov:active{transform:scale(.95)}
+  .icon-box{width:32px;height:32px;border-radius:9999px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .pill-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.55rem 1.1rem;border-radius:9999px;font-size:.875rem;color:rgba(255,255,255,.9);min-height:40px}
+  .brand{display:flex;align-items:center;gap:.6rem}
+  .brand-name{font-size:1.5rem;font-weight:600;letter-spacing:-0.05em}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .rise{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}.d5{animation-delay:.7s}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rise{opacity:1}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="bg" id="bg"><div class="cam" id="cam"><video class="bgv on" autoplay muted playsinline preload="auto" src="assets/hero.mp4"></video><video class="bgv" muted playsinline preload="auto" src="assets/hero.mp4" aria-hidden="true"></video></div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="logo" viewBox="0 0 64 64">
+    <circle cx="32" cy="32" r="30" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.55)" stroke-width="1.5"/>
+    <ellipse cx="32" cy="32" rx="26" ry="9" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" transform="rotate(-24 32 32)"/>
+    <path d="M32 13 L43 44 L32 38 L21 44 Z" fill="#fff"/><circle cx="54" cy="21" r="2.4" fill="#fff"/>
+  </symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72Z"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9L18 10l-2.7-3.6A2 2 0 0 0 13.7 6H8.3a2 2 0 0 0-1.6.8L4 10l-1.5.5C1.7 10.7 1 11.6 1 12.5V16c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/></symbol>
+  <symbol id="drone" viewBox="0 0 120 70">
+    <g fill="none" stroke="#e9e9e9" stroke-width="2.2" stroke-linecap="round">
+      <line x1="30" y1="30" x2="90" y2="30"/><line x1="40" y1="38" x2="80" y2="38"/>
+      <line x1="30" y1="30" x2="22" y2="20"/><line x1="90" y1="30" x2="98" y2="20"/>
+      <line x1="8" y1="18" x2="36" y2="18"/><line x1="84" y1="18" x2="112" y2="18"/>
+      <line x1="48" y1="44" x2="42" y2="58"/><line x1="72" y1="44" x2="78" y2="58"/><line x1="36" y1="58" x2="50" y2="58"/><line x1="70" y1="58" x2="84" y2="58"/>
+    </g>
+    <rect x="46" y="24" width="28" height="20" rx="6" fill="#e9e9e9"/><circle cx="60" cy="34" r="4" fill="#2a2a2a"/>
+  </symbol>
+</defs></svg>
+
+<!-- ============ 고정 헤더 (스크롤 후 표시) ============ -->
+<style>
+  .topnav{position:fixed;top:14px;left:50%;transform:translate(-50%,-140%);z-index:40;width:min(1180px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;padding:.55rem .6rem .55rem 1.1rem;border-radius:9999px;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+  .topnav.show{transform:translate(-50%,0)}
+  .topnav .brand-name{font-size:1.15rem}
+  .links{display:none;gap:.25rem}
+  .links a{padding:.5rem 1rem;border-radius:9999px;font-size:.9rem;color:rgba(255,255,255,.8);transition:background .2s,color .2s}
+  .links a:hover,.links a.on{background:rgba(255,255,255,.1);color:#fff}
+  @media(min-width:900px){.links{display:flex}.topnav .menu-btn{display:none}}
+  .topnav{gap:.5rem}.topnav .links{margin-left:auto}
+</style>
+<header class="topnav liquid-glass-strong" id="topnav">
+  <a href="#home" class="brand"><svg width="28" height="28"><use href="#logo"/></svg><span class="brand-name">aero space</span></a>
+  <nav class="links" aria-label="주요 메뉴">
+    <a href="#about">회사소개</a><a href="#business">사업</a><a href="#aircraft">기체 구매</a><a href="#contact">오시는 길</a>
+  </nav>
+  <div class="nav-r"><button class="pill-btn liquid-glass hov cart-btn" data-cart aria-label="장바구니 열기"><svg class="i"><use href="#i-bag"/></svg><span class="cart-n" data-cart-n>0</span></button><button class="pill-btn liquid-glass hov menu-btn" data-open>Menu <svg class="i"><use href="#i-menu"/></svg></button></div>
+</header>
+
+<!-- ============ 메뉴 오버레이 ============ -->
+<style>
+  .overlay{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;padding:1.25rem;opacity:0;pointer-events:none;--gk:0;transition:--gk .2s,opacity .35s .12s}
+  .overlay.open{--gk:1;transition:opacity .35s,--gk .8s cubic-bezier(.3,.7,.3,1) .3s}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .overlay-panel{flex:1;border-radius:1.75rem;display:flex;flex-direction:column;padding:1.5rem 1.75rem}
+  .overlay-top{display:flex;justify-content:space-between;align-items:center}
+  .overlay ol{list-style:none;flex:1;display:flex;flex-direction:column;justify-content:center;gap:.5rem;max-width:760px;margin:0 auto;width:100%}
+  .overlay ol a{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:1rem .25rem;border-bottom:1px solid rgba(255,255,255,.12);font-size:clamp(1.8rem,5vw,3rem);letter-spacing:-0.03em;color:rgba(255,255,255,.9);transition:color .2s,padding .3s}
+  .overlay ol a:hover{color:#fff;padding-left:1rem}
+  .overlay ol a span{font-family:'Poppins';font-size:.85rem;letter-spacing:.02em;color:rgba(255,255,255,.5)}
+  .overlay-foot{text-align:center;font-size:.8rem;color:rgba(255,255,255,.5)}
+</style>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="메뉴">
+  <div class="overlay-panel liquid-glass-strong">
+    <div class="overlay-top">
+      <span class="brand"><svg width="32" height="32"><use href="#logo"/></svg><span class="brand-name">aero space</span></span>
+      <button class="pill-btn liquid-glass hov" data-close>Close <svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <ol>
+      <li><a href="#about" data-close>회사소개 <span>Company</span></a></li>
+      <li><a href="#business" data-close>사업 <span>Business</span></a></li>
+      <li><a href="#aircraft" data-close>기체 구매 <span>Aircraft</span></a></li>
+      <li><a href="#contact" data-close>오시는 길 <span>Contact</span></a></li>
+    </ol>
+    <p class="overlay-foot">주식회사 에어로스페이스 · 충청남도 보령시 보령북로 81</p>
+  </div>
+</div>
+
+<!-- ============ 기체 상세 팝업 ============ -->
+<style>
+  .dm{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:clamp(10px,2.4vw,28px);visibility:hidden;opacity:0;--gk:0;transition:--gk .2s ease,opacity .4s ease .15s,visibility 0s .6s}
+  .dm.open{visibility:visible;opacity:1;--gk:1;transition:opacity .45s ease,--gk .9s cubic-bezier(.3,.7,.3,1) .4s}
+  .dm-scrim{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+  .dm-panel{position:relative;width:min(1180px,100%);max-height:100%;border-radius:2rem;display:flex;flex-direction:column;transform:translate3d(0,40px,0) scale(.96);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+  .dm.open .dm-panel{transform:none}
+  .dm-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:1rem 1.1rem .4rem 1.5rem;position:relative;z-index:2}
+  .dm-bar .crumb{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .dm-bar .btns{display:flex;gap:.5rem}
+  .dm-body{overflow-y:auto;overscroll-behavior:contain;padding:0 clamp(18px,3.4vw,44px) clamp(22px,3.4vw,44px)}
+  .dm-body::-webkit-scrollbar{width:6px}.dm-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:9px}
+  .dm-swap{transition:opacity .35s ease,transform .5s cubic-bezier(.16,1,.3,1)}
+  .dm-swap.out{opacity:0;transform:translate3d(var(--dx,0),0,0)}
+  .dm-top{display:grid;gap:clamp(16px,3vw,40px);align-items:center}
+  @media(min-width:900px){.dm-top{grid-template-columns:1.05fr 1fr}}
+  .dm-stage{position:relative;aspect-ratio:1/1;max-height:520px;border-radius:1.75rem;display:flex;align-items:center;justify-content:center;perspective:900px;
+    background:radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.16),rgba(255,255,255,.02) 62%)}
+  .dm-stage::after{content:"";position:absolute;left:18%;right:18%;bottom:12%;height:7%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%);filter:blur(6px)}
+  .dm-stage.photo img{width:100%;height:100%;object-fit:cover;border-radius:inherit;animation:none;filter:none;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 60%,transparent 100%);mask-image:radial-gradient(ellipse at 50% 50%,#000 60%,transparent 100%)}
+  .dm-stage.photo::after{display:none}
+  .dm-stage img{position:relative;z-index:1;width:86%;height:86%;object-fit:contain;transition:transform .25s ease-out;filter:drop-shadow(0 24px 30px rgba(0,0,0,.5));animation:float 6s ease-in-out infinite}
+  @keyframes float{50%{translate:0 -10px}}
+  .dm-cat{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .dm h2{font-size:clamp(1.9rem,3.6vw,2.9rem);letter-spacing:-0.04em;line-height:1.05;margin:.4rem 0 .9rem}
+  .dm .desc{font-family:'Pretendard';color:rgba(255,255,255,.72);font-size:1rem}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:1.4rem 0}
+  .stat{border-radius:1.1rem;padding:.9rem 1rem}
+  .stat b{display:block;font-size:clamp(1.25rem,2.2vw,1.6rem);font-weight:500;letter-spacing:-0.03em;white-space:nowrap}
+  .stat span{font-family:'Pretendard';font-size:.78rem;color:rgba(255,255,255,.55)}
+  .uses{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.3rem}
+  .uses span{font-family:'Pretendard';font-size:.78rem;padding:.35rem .8rem;border-radius:9999px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.8)}
+  .dm-cta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+  .dm-cta .cta{min-height:44px}
+  .dm-sec{margin-top:clamp(28px,4vw,48px)}
+  .dm-sec h3{font-family:'Pretendard';font-weight:600;font-size:1.15rem;margin-bottom:1rem;display:flex;align-items:center;gap:.6rem}
+  .dm-sec h3::before{content:"";width:1.5rem;height:1px;background:rgba(255,255,255,.4)}
+  .player{position:relative;border-radius:1.5rem;overflow:hidden;aspect-ratio:16/9;background:#0b0b0b}
+  .player video{width:100%;height:100%;object-fit:cover;display:block}
+  .player .ctl{position:absolute;right:.8rem;bottom:.8rem;display:flex;gap:.4rem}
+  .thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:.6rem}
+  .thumbs button{position:relative;border-radius:1rem;overflow:hidden;aspect-ratio:16/9;opacity:.5;transition:opacity .3s,transform .3s}
+  .thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumbs button.on{opacity:1}
+  .thumbs button.on::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px rgba(255,255,255,.85)}
+  .thumbs button:hover{opacity:.9}
+  .spec-t{width:100%;border-collapse:collapse;font-family:'Pretendard';font-size:.92rem}
+  .spec-t th,.spec-t td{text-align:left;padding:.85rem .2rem;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}
+  .spec-t th{width:34%;font-weight:400;color:rgba(255,255,255,.55)}
+  .spec-t tr:last-child th,.spec-t tr:last-child td{border-bottom:0}
+  .dm-src{font-family:'Pretendard';font-size:.78rem;color:rgba(255,255,255,.45);margin-top:.8rem}
+  .dm-nav{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:clamp(28px,4vw,44px)}
+  .dm-nav button{border-radius:1.25rem;padding:1rem 1.2rem;text-align:left;display:flex;flex-direction:column;gap:.2rem;min-height:64px}
+  .dm-nav button:last-child{text-align:right;align-items:flex-end}
+  .dm-nav small{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .dm-nav span{font-size:1rem}
+  .ac{cursor:pointer}
+  .ac .art::after{content:"상세 보기";position:absolute;bottom:.7rem;left:50%;transform:translate(-50%,6px);opacity:0;font-family:'Pretendard';font-size:.75rem;padding:.3rem .8rem;border-radius:9999px;background:rgba(255,255,255,.14);transition:all .3s}
+  .ac .art{position:relative}.ac:hover .art::after{opacity:1;transform:translate(-50%,0)}
+  body.dm-lock{overflow:hidden}
+  @media(max-width:600px){.spec-t th{width:42%}.dm-nav span{font-size:.88rem}}
+</style>
+<div class="dm" id="dm" role="dialog" aria-modal="true" aria-labelledby="dmName">
+  <div class="dm-scrim" data-dm-close></div>
+  <div class="dm-panel liquid-glass-strong">
+    <div class="dm-bar">
+      <span class="crumb" id="dmCrumb">Aircraft</span>
+      <div class="btns">
+        <button class="round liquid-glass hov" id="dmPrev" aria-label="이전 기체"><svg class="i" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+        <button class="round liquid-glass hov" id="dmNext" aria-label="다음 기체"><svg class="i"><use href="#i-arrow"/></svg></button>
+        <button class="round liquid-glass hov" data-dm-close aria-label="닫기"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+    <div class="dm-body" data-lenis-prevent>
+      <div class="dm-swap" id="dmSwap">
+        <div class="dm-top">
+          <div class="dm-stage" id="dmStage"><img id="dmImg" alt="" /></div>
+          <div>
+            <div class="dm-cat" id="dmCat"></div>
+            <h2 id="dmName"></h2>
+            <p class="desc" id="dmDesc"></p>
+            <div class="stats" id="dmStats"></div>
+            <div class="uses" id="dmUses"></div>
+            <div class="dm-price" id="dmPrice"></div>
+            <div class="opts" id="dmOpts" role="group" aria-label="구성 선택"></div>
+            <div class="addons" id="dmAddons"></div>
+            <div class="dm-sum" id="dmSum"></div>
+            <div class="dm-cta">
+              <button class="cta liquid-glass-strong hov" id="dmAdd">장바구니 담기 <span class="dot"><svg class="i"><use href="#i-bag"/></svg></span></button>
+              <a href="#contact" class="pill-btn liquid-glass hov" id="dmBuy">구매 상담</a>
+            </div>
+          </div>
+        </div>
+        <div class="dm-sec">
+          <h3>영상으로 보기</h3>
+          <div class="player"><video id="dmVid" muted loop playsinline preload="metadata"></video>
+            <div class="ctl"><button class="round liquid-glass-strong hov" id="dmPlay" aria-label="일시정지"><svg class="i" id="dmPlayIco"><use href="#i-pause"/></svg></button></div>
+          </div>
+          <div class="thumbs" id="dmThumbs"></div>
+        </div>
+        <div class="dm-sec">
+          <h3>주요 사양</h3>
+          <table class="spec-t"><tbody id="dmSpecs"></tbody></table>
+          <p class="dm-src">사양·이미지·영상 출처: DJI. 측정 조건에 따라 실제 값은 달라질 수 있습니다.</p>
+        </div>
+        <div class="dm-nav">
+          <button class="liquid-glass hov" id="dmPrev2"><small>Prev</small><span id="dmPrevName"></span></button>
+          <button class="liquid-glass hov" id="dmNext2"><small>Next</small><span id="dmNextName"></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 장바구니 ============ -->
+<style>
+  .nav-r{display:flex;align-items:center;gap:.5rem}
+  .cart-btn{position:relative;padding:.55rem .9rem;gap:.45rem}
+  .cart-n{min-width:1.35rem;height:1.35rem;padding:0 .35rem;border-radius:9999px;background:#fff;color:#111;font-size:.72rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+  .cart-n.bump{transform:scale(1.45)}
+  .add{display:inline-flex;align-items:center;gap:.3rem;font-family:'Pretendard';font-size:.82rem;color:rgba(255,255,255,.85);padding:.55rem .8rem;border-radius:9999px;background:rgba(255,255,255,.08);min-height:40px;white-space:nowrap;transition:background .2s}
+  .add:hover{background:rgba(255,255,255,.16)}.add.on{background:#fff;color:#111}
+  .add svg{width:14px;height:14px}
+  .price{margin:0 .3rem .8rem;font-size:1.15rem;font-weight:500;letter-spacing:-0.02em;display:flex;align-items:baseline;gap:.4rem}
+  .price small{font-family:'Pretendard';font-size:.7rem;color:rgba(255,255,255,.45);font-weight:400}
+  .price.ask{font-family:'Pretendard';font-size:.95rem;color:rgba(255,255,255,.6)}
+  .grid.small .price{font-size:1rem}
+  .dm-price{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:500;letter-spacing:-0.03em;margin:.2rem 0 .9rem;display:flex;align-items:baseline;gap:.5rem}
+  .dm-price small{font-family:'Pretendard';font-size:.78rem;color:rgba(255,255,255,.5);font-weight:400}
+  .dm-price.ask{font-family:'Pretendard';font-size:1.1rem;color:rgba(255,255,255,.65)}
+  .opts{display:grid;gap:.4rem;margin-bottom:1.1rem}
+  .opts button{display:flex;justify-content:space-between;gap:1rem;text-align:left;padding:.7rem 1rem;border-radius:1rem;font-family:'Pretendard';font-size:.86rem;color:rgba(255,255,255,.75);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:all .2s;min-height:44px}
+  .opts button b{font-weight:500;white-space:nowrap;color:#fff}
+  .opts button[aria-pressed=true]{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.85);color:#fff}
+  .addons{margin:-.2rem 0 1rem}
+  .addons h4{font-family:'Pretendard';font-weight:600;font-size:.9rem;margin-bottom:.5rem;display:flex;justify-content:space-between;align-items:baseline}
+  .addons h4 small{font-weight:400;font-size:.72rem;color:rgba(255,255,255,.45)}
+  .addons ul{list-style:none;display:grid;gap:.35rem;max-height:236px;overflow-y:auto;padding-right:.2rem}
+  .addons li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.7rem;padding:.5rem .55rem .5rem .9rem;border-radius:.9rem;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-family:'Pretendard';font-size:.84rem;transition:background .2s,box-shadow .2s}
+  .addons li.on{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+  .addons li em{font-style:normal;font-family:'Poppins','Pretendard';font-size:.8rem;color:rgba(255,255,255,.7);white-space:nowrap}
+  .addons .qty{margin:0}
+  .dm-sum{display:flex;justify-content:space-between;align-items:baseline;font-family:'Pretendard';font-size:.85rem;color:rgba(255,255,255,.6);margin:-.3rem 0 1rem;padding-top:.7rem;border-top:1px solid rgba(255,255,255,.1)}
+  .dm-sum b{font-family:'Poppins';font-size:1.2rem;font-weight:500;color:#fff}
+  .ci .acc-ic{width:64px;height:64px;border-radius:.8rem;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center}
+  .ci .acc-ic svg{width:22px;height:22px;opacity:.7}
+  .ci .pr{display:block;font-size:.85rem;color:#fff;font-family:'Poppins','Pretendard';margin-top:.15rem}
+  .cart-ft .total{display:flex;justify-content:space-between;align-items:baseline;font-family:'Pretendard'}
+  .cart-ft .total b{font-family:'Poppins';font-size:1.35rem;font-weight:500;letter-spacing:-0.02em}
+  .cart-ft .note2{font-family:'Pretendard';font-size:.72rem;color:rgba(255,255,255,.45)}
+  .cart{position:fixed;inset:0;z-index:75;visibility:hidden;transition:visibility 0s .5s}
+  .cart.open{visibility:visible;transition:none}
+  .cart-scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .4s}
+  .cart.open .cart-scrim{opacity:1}
+  .cart-panel{position:absolute;top:12px;right:12px;bottom:12px;width:min(440px,calc(100% - 24px));border-radius:1.75rem;display:flex;flex-direction:column;transform:translate3d(110%,0,0);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+  .cart.open .cart-panel{transform:none}
+  .cart-hd{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 1.2rem .8rem 1.5rem}
+  .cart-hd h2{font-family:'Pretendard';font-weight:600;font-size:1.3rem}
+  .cart-hd small{display:block;font-family:'Pretendard';font-size:.78rem;color:rgba(255,255,255,.5);font-weight:400}
+  .cart-bd{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:0 1.2rem 1.2rem}
+  .ci{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:.8rem;align-items:center;padding:.8rem;border-radius:1.1rem;margin-bottom:.5rem}
+  .ci img{width:64px;height:64px;object-fit:contain;border-radius:.8rem;background:radial-gradient(rgba(255,255,255,.14),rgba(255,255,255,.02) 70%)}
+  .ci img.photo{object-fit:cover}
+  .ci b{display:block;font-weight:500;font-size:.95rem}
+  .ci span{font-family:'Pretendard';font-size:.75rem;color:rgba(255,255,255,.5)}
+  .qty{display:flex;align-items:center;gap:.15rem;margin-top:.35rem}
+  .qty button{width:28px;height:28px;border-radius:9999px;background:rgba(255,255,255,.08);font-size:1rem;line-height:1}
+  .qty button:hover{background:rgba(255,255,255,.18)}
+  .qty output{min-width:1.8rem;text-align:center;font-size:.9rem}
+  .ci .rm{width:36px;height:36px;border-radius:9999px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55)}
+  .ci .rm:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .empty{text-align:center;font-family:'Pretendard';color:rgba(255,255,255,.55);padding:2.5rem 1rem}
+  .empty svg{width:36px;height:36px;margin-bottom:.8rem;opacity:.6}
+  .empty a{display:inline-block;margin-top:1rem;color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .qf{margin-top:1rem;border-top:1px solid rgba(255,255,255,.1);padding-top:1rem;display:grid;gap:.6rem}
+  .qf h3{font-family:'Pretendard';font-weight:600;font-size:1rem;margin-bottom:.2rem}
+  .qf label{font-family:'Pretendard';font-size:.75rem;color:rgba(255,255,255,.55);display:grid;gap:.3rem}
+  .qf input,.qf textarea{font:16px 'Pretendard',sans-serif;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:.8rem;padding:.65rem .8rem;width:100%}
+  .qf input:focus,.qf textarea:focus{outline:none;border-color:rgba(255,255,255,.55)}
+  .qf .row2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  .cart-ft{padding:1rem 1.2rem 1.2rem;border-top:1px solid rgba(255,255,255,.1);display:grid;gap:.5rem}
+  .cart-ft .sum{display:flex;justify-content:space-between;font-family:'Pretendard';font-size:.85rem;color:rgba(255,255,255,.6)}
+  .cart-ft .sum b{color:#fff;font-weight:500}
+  .cart-ft .go{justify-content:center;width:100%;padding:.8rem 1rem}
+  .cart-ft .go[disabled]{opacity:.4;pointer-events:none}
+  .cart-ft .sub{display:flex;gap:.5rem}.cart-ft .sub>*{flex:1;justify-content:center}
+  .msg{font-family:'Pretendard';font-size:.8rem;color:rgba(255,255,255,.7);min-height:1.2em;text-align:center}
+  .toast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,30px);opacity:0;padding:.75rem 1.2rem;border-radius:9999px;font-family:'Pretendard';font-size:.9rem;display:flex;gap:.6rem;align-items:center;transition:all .45s cubic-bezier(.16,1,.3,1);pointer-events:none}
+  .toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+  .toast button{text-decoration:underline;text-underline-offset:3px;font-size:.85rem}
+  @media(max-width:600px){.cart-btn .lbl{display:none}}
+</style>
+<div class="cart" id="cart" role="dialog" aria-modal="true" aria-label="장바구니">
+  <div class="cart-scrim" data-cart-close></div>
+  <aside class="cart-panel liquid-glass-strong">
+    <div class="cart-hd"><h2>장바구니<small>담은 제품으로 견적을 요청합니다</small></h2><button class="round liquid-glass hov" data-cart-close aria-label="닫기"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div class="cart-bd" data-lenis-prevent>
+      <div id="cartList"></div>
+      <form class="qf" id="qf" novalidate>
+        <h3>견적 요청 정보</h3>
+        <div class="row2"><label>회사·기관명<input name="org" autocomplete="organization"/></label><label>담당자 *<input name="name" autocomplete="name" required/></label></div>
+        <div class="row2"><label>연락처 *<input name="tel" type="tel" autocomplete="tel" required/></label><label>이메일<input name="email" type="text" autocomplete="off" spellcheck="false"/></label></div>
+        <label>요청 사항<textarea name="memo" rows="3" placeholder="사용 목적, 희망 납기, 배터리·옵션 구성 등"></textarea></label>
+      </form>
+    </div>
+    <div class="cart-ft">
+      <div class="sum"><span>담은 제품</span><b id="cartSum">0건 · 0개</b></div>
+      <div class="total"><span>예상 합계</span><b id="cartTotal">-</b></div>
+      <p class="note2"><span id="cartAsk"></span>부가세 포함 · 최종 금액은 견적 상담 시 확정됩니다</p>
+      <button class="cta liquid-glass-strong hov go" id="cartSend">견적 요청 보내기 <span class="dot"><svg class="i"><use href="#i-mail"/></svg></span></button>
+      <div class="sub"><button class="pill-btn liquid-glass hov" id="cartCopy"><svg class="i"><use href="#i-copy"/></svg>견적 내용 복사</button><button class="pill-btn liquid-glass hov" id="cartClear"><svg class="i"><use href="#i-trash"/></svg>비우기</button></div>
+      <p class="msg" id="cartMsg" role="status"></p>
+    </div>
+  </aside>
+</div>
+<div class="toast liquid-glass-strong" id="toast" role="status"><span id="toastTxt"></span><button id="toastOpen">장바구니 보기</button></div>
+
+<!-- ============ 히어로 ============ -->
+<style>
+  .wrap{position:relative;z-index:10;display:flex;min-height:100vh}
+  .left{position:relative;width:100%;display:flex;flex-direction:column;padding:2rem 2rem 2.25rem}
+  .left-overlay{position:absolute;inset:1rem;border-radius:1.5rem;z-index:-1}
+  .right{display:none}
+  @media(min-width:1024px){.left{width:52%;padding:3rem 3.25rem}.left-overlay{inset:1.5rem}.right{display:flex;width:48%;flex-direction:column;padding:2.5rem 2.5rem 2.5rem 1rem}}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 0}
+  .hero h1{font-size:3.75rem;line-height:1.02;letter-spacing:-0.05em;margin:1.75rem 0 1rem}
+  .hero h1 em{color:rgba(255,255,255,.8)}
+  .hero .sub{font-family:'Pretendard',sans-serif;font-size:1rem;color:rgba(255,255,255,.7);margin-bottom:2rem}
+  @media(min-width:1024px){.hero h1{font-size:4.5rem}}
+  @media(max-width:480px){.hero h1{font-size:2.7rem}}
+  .cta{display:inline-flex;align-items:center;gap:.75rem;padding:.5rem .6rem .5rem 1.5rem;border-radius:9999px;font-size:.95rem;font-weight:500;font-family:'Pretendard','Poppins',sans-serif}
+  .cta .dot{width:28px;height:28px;border-radius:9999px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center}
+  .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.75rem}
+  .pill{padding:.45rem 1rem;border-radius:9999px;font-size:.75rem;color:rgba(255,255,255,.8)}
+  .quote{text-align:center}
+  .label{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .quote p{font-size:1.5rem;line-height:1.35;margin:.75rem 0 1rem;letter-spacing:-0.02em}
+  .quote p .serif{color:rgba(255,255,255,.8)}
+  .author{display:flex;align-items:center;justify-content:center;gap:.9rem;font-size:.7rem;letter-spacing:.25em;color:rgba(255,255,255,.6)}
+  .author::before,.author::after{content:"";height:1px;width:2.5rem;background:rgba(255,255,255,.3)}
+  .topbar{display:flex;justify-content:flex-end;align-items:center;gap:.75rem}
+  .quick{display:flex;align-items:center;gap:.25rem;padding:.3rem;border-radius:9999px}
+  .quick a{padding:.4rem .85rem;border-radius:9999px;font-size:.8rem;color:#fff;transition:color .2s,background .2s}
+  .quick a:hover{color:rgba(255,255,255,.8);background:rgba(255,255,255,.08)}
+  .round{width:42px;height:42px;border-radius:9999px;display:flex;align-items:center;justify-content:center}
+  .community{width:15rem;border-radius:1.25rem;padding:1.1rem 1.2rem;margin-top:1.5rem;margin-left:auto}
+  .community h3{font-size:.95rem;margin-bottom:.35rem}
+  .community p,.card p,.wide p{font-family:'Pretendard',sans-serif;font-size:.8rem;line-height:1.55;color:rgba(255,255,255,.62)}
+  .features{margin-top:auto;border-radius:2.5rem;padding:1rem}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .card{border-radius:1.5rem;padding:1.25rem;display:block}
+  .card h4{font-size:.95rem;margin:1rem 0 .3rem}
+  .wide{margin-top:1rem;border-radius:1.5rem;padding:.9rem;display:flex;align-items:center;gap:1rem}
+  .thumb{width:96px;height:64px;border-radius:1rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#5a5a5a,#1c1c1c)}
+  .wide .txt{flex:1}.wide h4{font-size:.95rem;margin-bottom:.2rem}
+</style>
+<main class="wrap view" id="home" data-title="AERO SPACE">
+  <section class="left hero-l" id="heroL">
+    <div class="left-overlay liquid-glass-strong"></div>
+    <nav class="nav rise d1">
+      <a href="#home" class="brand"><svg width="32" height="32"><use href="#logo"/></svg><span class="brand-name">aero space</span></a>
+      <div class="nav-r"><button class="pill-btn liquid-glass hov cart-btn" data-cart aria-label="장바구니 열기"><svg class="i"><use href="#i-bag"/></svg><span class="cart-n" data-cart-n>0</span></button><button class="pill-btn liquid-glass hov" data-open aria-label="메뉴 열기">Menu <svg class="i"><use href="#i-menu"/></svg></button></div>
+    </nav>
+    <div class="hero">
+      <svg width="80" height="80" class="rise d2"><use href="#logo"/></svg>
+      <h1 class="rise d2">Industrial drones,<br/><em>engineered for work</em></h1>
+      <p class="sub rise d3">DJI 산업용 드론 판매 · 점검 · 임대 · 교육 — 주식회사 에어로스페이스</p>
+      <a href="#aircraft" class="cta liquid-glass-strong hov rise d3">제품 구매 <span class="dot"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+      <div class="pills rise d4">
+        <a href="#business" class="pill liquid-glass hov">시설 점검 · 측량</a>
+        <a href="#business" class="pill liquid-glass hov">무인 자동화</a>
+        <a href="#business" class="pill liquid-glass hov">교육 · 임대</a>
+      </div>
+    </div>
+    <div class="quote rise d5">
+      <div class="label">Visionary Engineering</div>
+      <p>We imagined a <span class="serif">sky</span> with <span class="serif">no ceiling.</span></p>
+      <div class="author">AERO SPACE INC.</div>
+    </div>
+  </section>
+
+  <aside class="right hero-r" id="heroR">
+    <div class="topbar rise d1">
+      <nav class="quick liquid-glass" aria-label="바로가기">
+        <a href="#about">회사소개</a><a href="#business">사업</a><a href="#aircraft">기체 구매</a><a href="#contact">Contact</a>
+      </nav>
+      <a href="#contact" class="round liquid-glass hov" aria-label="상담 문의"><svg class="i"><use href="#i-spark"/></svg></a>
+    </div>
+    <div class="community liquid-glass rise d2">
+      <h3>도입 상담부터 운용까지</h3>
+      <p>기체 선정, 교육, 정비와 임대까지 한 곳에서 안내해 드립니다.</p>
+    </div>
+    <div class="features liquid-glass rise d4">
+      <div class="row">
+        <a href="#business" class="card liquid-glass hov"><div class="icon-box"><svg class="i"><use href="#i-wand"/></svg></div><h4>Smart Inspection</h4><p>열화상·고배율 카메라로 정밀한 시설 점검을.</p></a>
+        <a href="#business" class="card liquid-glass hov"><div class="icon-box"><svg class="i"><use href="#i-book"/></svg></div><h4>Pilot Academy</h4><p>운용 교육과 교육 관련 자문·평가.</p></a>
+      </div>
+      <div class="wide liquid-glass">
+        <div class="thumb"><img src="assets/aircraft/matrice-400.webp" alt="DJI Matrice 400" style="width:100%;height:100%;object-fit:contain;transform:scale(1.25)"/></div>
+        <div class="txt"><h4>DJI Enterprise Lineup</h4><p>점검 · 측량 · 물류 기체 구매 상담</p></div>
+        <a href="#aircraft" class="round liquid-glass hov" aria-label="기체 보기"><svg class="i"><use href="#i-plus"/></svg></a>
+      </div>
+    </div>
+  </aside>
+</main>
+
+<!-- ============ 공통 섹션 스타일 ============ -->
+<style>
+  .sec{position:relative;z-index:10;padding:clamp(56px,8vw,110px) max(4vw,16px)}
+  .shell{max-width:1180px;margin:0 auto;border-radius:2.5rem;padding:clamp(28px,4.5vw,60px)}
+  .eyebrow{display:inline-flex;align-items:center;gap:.6rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+  .eyebrow::before{content:"";width:2rem;height:1px;background:rgba(255,255,255,.35)}
+  .sec h2{font-family:'Pretendard',sans-serif;font-weight:600;font-size:clamp(2rem,4vw,3rem);line-height:1.15;letter-spacing:-0.035em;margin:.9rem 0 1rem;text-wrap:balance}
+  .sec h2 em{font-family:'Pretendard',sans-serif;font-style:normal;font-weight:300;color:rgba(255,255,255,.75)}
+  .lead{font-family:'Pretendard',sans-serif;font-size:1.05rem;color:rgba(255,255,255,.72);max-width:62ch}
+  .ko{font-family:'Pretendard',sans-serif}
+  /* 스크롤 모션 */
+  html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+  .reveal{opacity:0;transform:translate3d(0,70px,0) scale(.95);transition:opacity 1s ease,transform 1.2s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal .eyebrow{opacity:0;transform:translateX(-20px);transition:all .8s .25s cubic-bezier(.16,1,.3,1)}
+  .reveal.in .eyebrow{opacity:1;transform:none}
+  .ln{display:block;overflow:hidden;padding-bottom:.08em}
+  .ln>span{display:inline-block;transform:translateY(110%) rotate(3deg);transition:transform 1.1s cubic-bezier(.16,1,.3,1)}
+  .reveal.in .ln>span{transform:none}
+  .reveal .lead{opacity:0;transform:translateY(20px);transition:all 1s .45s cubic-bezier(.16,1,.3,1)}
+  .reveal.in .lead{opacity:1;transform:none}
+  .stg{opacity:0;transform:translate3d(0,46px,0) scale(.96);transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,1,.3,1)}
+  .stg.in{opacity:1;transform:none}
+  .stg.in.hov:hover{transform:scale(1.05)}
+  /* 페이지 전환 */
+  .view:not(.active){display:none!important}
+  /* 유리 흐림: 화면이 다 나타난 뒤 서리가 끼듯 서서히, 사라질 땐 먼저 걷힘 */
+  .view{transition:--gk 1s cubic-bezier(.3,.7,.3,1)}
+  .view.frost0{--gk:0;transition:--gk .28s ease}
+  .sec.view{min-height:100vh;padding-top:clamp(110px,12vw,140px)}
+  .view.v-out,.view.v-in{will-change:transform,opacity}
+  .view.v-out{animation:vOut .6s cubic-bezier(.7,0,.84,0) forwards;pointer-events:none}
+  .view.v-in{animation:vIn 1s cubic-bezier(.16,1,.3,1) both}
+  @keyframes vOut{to{opacity:0;transform:translate3d(0,-28px,0) scale(.97)}}
+  @keyframes vIn{from{opacity:0;transform:translate3d(0,34px,0) scale(.97)}}
+  #home.v-out{animation:fadeOnly .6s forwards}#home.v-in{animation:fadeOnly .9s reverse both}
+  @keyframes fadeOnly{to{opacity:0}}
+  #home.v-out .hero-l{transition:transform .6s cubic-bezier(.7,0,.84,0);transform:translate3d(-10%,0,0) scale(.96)}
+  #home.v-out .hero-r{transition:transform .6s cubic-bezier(.7,0,.84,0);transform:translate3d(10%,0,0) scale(.96)}
+  body.home #foot{display:none}
+  #foot.fade{animation:vIn 1s .3s cubic-bezier(.16,1,.3,1) both}
+  .bg .cam{transition:transform 2.2s cubic-bezier(.16,1,.3,1)}
+  .bg::after{transition:background 1.6s ease}body:not(.home) .bg::after{background:rgba(6,12,28,.32)}
+  @media (prefers-reduced-motion:reduce){.view.v-out,.view.v-in,#home.v-out,#home.v-in{animation:none!important}}
+  .progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,rgba(255,255,255,.2),#fff);z-index:80}
+  .hero-l,.hero-r{will-change:transform,opacity}
+  @media (prefers-reduced-motion:reduce){.reveal,.reveal *,.stg,.ln>span{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}}
+</style>
+
+<!-- ============ 1. 회사소개 ============ -->
+<style>
+  .about{display:grid;gap:2.5rem}
+  @media(min-width:900px){.about{grid-template-columns:1.25fr 1fr;align-items:start}}
+  .facts{border-radius:1.75rem;padding:.5rem 1.5rem}
+  .facts dl{display:grid;grid-template-columns:7.5em 1fr;font-family:'Pretendard';font-size:.95rem}
+  .facts dt,.facts dd{padding:1rem 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .facts dt{color:rgba(255,255,255,.5)}
+  .facts dl>*:nth-last-child(-n+2){border-bottom:0}
+  .values{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:2.5rem}
+  .value{border-radius:1.5rem;padding:1.4rem}
+  .value b{display:block;font-size:1.05rem;font-weight:500;margin:.9rem 0 .35rem}
+  .value p{font-family:'Pretendard';font-size:.88rem;color:rgba(255,255,255,.62)}
+</style>
+<section class="sec view" id="about" data-title="회사소개 · AERO SPACE">
+  <div class="shell liquid-glass-strong reveal">
+    <div class="about">
+      <div>
+        <span class="eyebrow">Company</span>
+        <h2>현장에서 일하는 드론,<br/><em>정확하게</em> 연결합니다</h2>
+        <p class="lead">주식회사 에어로스페이스는 DJI 산업용 드론을 중심으로 기체 공급, 점검·측량, 장비 임대, 운용 교육까지 이어지는 서비스를 제공하는 법인입니다. 충청남도 보령에 본사를 두고, 공공·산업 현장이 드론을 바로 일에 쓸 수 있도록 도입부터 운용까지 함께합니다.</p>
+        <div class="values">
+          <div class="value liquid-glass"><div class="icon-box"><svg class="i"><use href="#i-spark"/></svg></div><b>맞춤 도입</b><p>작업 환경과 예산에 맞는 기체와 장비 구성을 제안합니다.</p></div>
+          <div class="value liquid-glass"><div class="icon-box"><svg class="i"><use href="#i-book"/></svg></div><b>교육과 자문</b><p>운용 교육과 교육 관련 자문·평가를 함께 제공합니다.</p></div>
+          <div class="value liquid-glass"><div class="icon-box"><svg class="i"><use href="#i-wand"/></svg></div><b>개발과 제조</b><p>무인항공기 개발·제조 역량으로 현장 요구에 대응합니다.</p></div>
+        </div>
+      </div>
+      <div class="facts liquid-glass">
+        <dl>
+          <dt>상호</dt><dd>주식회사 에어로스페이스</dd>
+          <dt>영문명</dt><dd>AERO SPACE Inc.</dd>
+          <dt>대표</dt><dd>이미진</dd>
+          <dt>설립</dt><dd>2026년 10월 28일</dd>
+          <dt>본사</dt><dd>충청남도 보령시 보령북로 81 (대천동)</dd>
+          <dt>주요 사업</dt><dd>무인항공기 제조·개발, 산업용 드론 판매, 산업용 장비 임대, 드론 세척, 교육</dd>
+          <dt>사업자번호</dt><dd>122-87-04215</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. 사업 ============ -->
+<style>
+  .biz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem;margin-top:2.5rem}
+  .biz-card{border-radius:1.75rem;padding:1.6rem;display:flex;flex-direction:column;min-height:230px}
+  .biz-card .n{font-size:.8rem;color:rgba(255,255,255,.45);letter-spacing:.05em}
+  .biz-card h3{font-family:'Pretendard';font-weight:600;font-size:1.3rem;letter-spacing:-0.02em;margin:auto 0 .5rem;padding-top:2rem}
+  .biz-card p{font-family:'Pretendard';font-size:.92rem;color:rgba(255,255,255,.65)}
+  .biz-card .tag{display:inline-block;margin-top:1rem;font-size:.72rem;color:rgba(255,255,255,.55)}
+</style>
+<section class="sec view" id="business" data-title="사업 · AERO SPACE">
+  <div class="shell liquid-glass-strong reveal">
+    <span class="eyebrow">Business</span>
+    <h2>여섯 가지 사업으로<br/><em>드론의 쓰임</em>을 넓힙니다</h2>
+    <p class="lead">판매에서 끝나지 않고, 현장에서 드론이 실제로 일하도록 필요한 모든 과정을 맡습니다.</p>
+    <div class="biz">
+      <article class="biz-card liquid-glass"><span class="n">Sales</span><h3>산업용 드론 판매</h3><p>공공·산업·물류용 DJI 기체와 배터리, 충전 장비를 공급하고 해외 부품·액세서리 구매대행도 지원합니다.</p><span class="tag">도매 및 소매 · 해외직구대행</span></article>
+      <article class="biz-card liquid-glass"><span class="n">Inspection</span><h3>시설 점검 · 측량</h3><p>열화상·매핑 드론으로 시설물 점검, 측량, 3D 모델링 작업을 수행하고 지원합니다.</p><span class="tag">전문, 과학 및 기술서비스</span></article>
+      <article class="biz-card liquid-glass"><span class="n">Rental</span><h3>장비 임대</h3><p>단기 작업이나 시범 운용이 필요한 현장에 산업용 드론과 장비를 임대합니다.</p><span class="tag">산업용 기계 및 장비 임대</span></article>
+      <article class="biz-card liquid-glass"><span class="n">Cleaning</span><h3>드론 세척 · 청소</h3><p>건물 외벽, 태양광 패널, 고소 구조물처럼 사람이 닿기 어려운 곳을 드론으로 세척합니다.</p><span class="tag">세척 및 청소</span></article>
+      <article class="biz-card liquid-glass"><span class="n">Academy</span><h3>교육 · 자문</h3><p>기체 운용 교육과 기관·단체 대상 교육 관련 자문 및 평가를 제공합니다.</p><span class="tag">교육서비스 · 교육 자문 및 평가</span></article>
+      <article class="biz-card liquid-glass"><span class="n">R&amp;D</span><h3>무인항공기 개발 · 제조</h3><p>현장 요구에 맞춘 무인 비행장치와 관련 장비를 개발하고 제조합니다.</p><span class="tag">무인항공기 개발 · 제조</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. 기체 구매 ============ -->
+<style>
+  .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+  .tab{padding:.6rem 1.2rem;border-radius:9999px;font-size:.9rem;font-family:'Pretendard';color:rgba(255,255,255,.7);min-height:44px}
+  .tab[aria-selected=true]{background:rgba(255,255,255,.14);color:#fff}
+  .grp{margin-top:clamp(36px,5vw,64px);scroll-margin-top:96px}
+  .grp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem 1rem;margin-bottom:1.1rem;padding-bottom:.9rem;border-bottom:1px solid rgba(255,255,255,.12)}
+  .grp-h .no{font-size:.8rem;color:rgba(255,255,255,.45);letter-spacing:.1em}
+  .grp-h h3{font-family:'Pretendard';font-weight:600;font-size:clamp(1.3rem,2.2vw,1.6rem);letter-spacing:-0.02em}
+  .grp-h p{font-family:'Pretendard';font-size:.9rem;color:rgba(255,255,255,.55);flex-basis:100%}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:1rem}
+  .grid.big{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+  .grid.big .ac .art{height:280px}
+  .grid.small{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+  .grid.small .ac .art{height:150px}
+  .grid.small .ac h3{font-size:1.05rem}.grid.small .ac p{font-size:.82rem}
+  .ac .art.photo img{width:100%;height:100%;object-fit:cover;border-radius:inherit;filter:none;-webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse at 50% 50%,#000 55%,transparent 100%)}
+  .compat{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 .3rem .9rem}
+  .compat span{font-family:'Pretendard';font-size:.7rem;padding:.2rem .6rem;border-radius:9999px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.75)}
+  .tabs a{display:inline-flex;align-items:center;padding:.6rem 1.1rem;border-radius:9999px;font-size:.88rem;font-family:'Pretendard';color:rgba(255,255,255,.75);min-height:44px}
+  .tabs a:hover{color:#fff}
+  .ac{border-radius:1.75rem;padding:1rem;display:flex;flex-direction:column}
+  .ac .art{height:150px;border-radius:1.25rem;background:radial-gradient(ellipse at 50% 30%,rgba(255,255,255,.14),rgba(255,255,255,.02) 70%);display:flex;align-items:center;justify-content:center}
+  .ac .art{height:190px}.ac .art img{width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.2,.7,.2,1)}.ac:hover .art img{transform:scale(1.06)}
+  .acts{display:flex;align-items:center;gap:.75rem}.acts .buy{flex:1}.spec{font-family:'Pretendard';font-size:.8rem;color:rgba(255,255,255,.6);text-decoration:underline;text-underline-offset:3px;padding:.5rem .25rem;white-space:nowrap}.spec:hover{color:#fff}
+  .ac .cat{font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,255,255,.45);margin:1rem .3rem 0}
+  .ac h3{font-size:1.25rem;letter-spacing:-0.02em;margin:.15rem .3rem .35rem}
+  .ac p{font-family:'Pretendard';font-size:.88rem;color:rgba(255,255,255,.62);margin:0 .3rem 1rem;flex:1}
+  .ac .buy{display:flex;justify-content:space-between;align-items:center;padding:.5rem .5rem .5rem 1rem;border-radius:9999px;font-family:'Pretendard';font-size:.88rem}
+  .note{font-family:'Pretendard';font-size:.8rem;color:rgba(255,255,255,.45);margin-top:1.25rem}
+</style>
+<section class="sec view" id="aircraft" data-title="기체 구매 · AERO SPACE">
+  <div class="shell liquid-glass-strong reveal">
+    <span class="eyebrow">Aircraft</span>
+    <h2>작업에 맞는 기체를<br/><em>골라 보세요</em></h2>
+    <p class="lead">DJI 엔터프라이즈 라인업을 공급합니다. 표시 가격은 부가세 포함이며, 제품을 누르면 구성별 가격과 상세 정보·영상을 볼 수 있습니다. 장바구니에 담아 바로 견적을 요청하세요.</p>
+    <nav class="tabs" id="tabs" aria-label="제품 구분"></nav>
+    <div id="grid"></div>
+    <p class="note">제품 이미지와 사양 출처: DJI Enterprise. 가격은 부가세 포함 금액이며, 재고와 구성에 따라 달라질 수 있어 최종 금액은 견적 상담 시 확정됩니다.</p>
+  </div>
+</section>
+
+<!-- ============ 4. 오시는 길 ============ -->
+<style>
+  .contact{display:grid;gap:1.5rem;margin-top:2.5rem}
+  @media(min-width:900px){.contact{grid-template-columns:1.2fr 1fr}}
+  .map{border-radius:1.75rem;min-height:340px;position:relative;overflow:hidden}
+  .map svg.m{position:absolute;inset:0;width:100%;height:100%}
+  .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.9)}
+  .map.live .pin,.map.live svg.m{display:none}
+  .map.live .map-links{top:.8rem;right:.8rem;bottom:auto;left:auto;justify-content:flex-end}
+  .map{min-height:380px}
+  .map .pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:.4rem}
+  .map .pin span{font-family:'Pretendard';font-size:.85rem;padding:.4rem .9rem;border-radius:9999px;white-space:nowrap}
+  .map .pin i{width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 8px rgba(255,255,255,.18),0 0 0 18px rgba(255,255,255,.07)}
+  .map-links{position:absolute;left:1rem;right:1rem;bottom:1rem;display:flex;flex-wrap:wrap;gap:.5rem}
+  .map-links a{padding:.55rem 1rem;border-radius:9999px;font-family:'Pretendard';font-size:.85rem;display:inline-flex;gap:.4rem;align-items:center;min-height:44px}
+  .info{border-radius:1.75rem;padding:.5rem 1.5rem}
+  .info li{list-style:none;display:flex;gap:1rem;padding:1.1rem 0;border-bottom:1px solid rgba(255,255,255,.1);font-family:'Pretendard'}
+  .info li:last-child{border-bottom:0}
+  .info small{display:block;font-size:.78rem;color:rgba(255,255,255,.5)}
+  .info .blank{color:rgba(255,255,255,.4)}
+</style>
+<section class="sec view" id="contact" data-title="오시는 길 · AERO SPACE">
+  <div class="shell liquid-glass-strong reveal">
+    <span class="eyebrow">Contact</span>
+    <h2>오시는 길</h2>
+    <p class="lead">방문 전 연락 주시면 기체 시연과 상담을 준비해 두겠습니다.</p>
+    <div class="contact">
+      <div class="map liquid-glass" id="map" data-q="충청남도 보령시 보령북로 81">
+        <svg class="m" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="360" fill="rgba(255,255,255,.03)"/>
+          <g stroke="rgba(255,255,255,.07)" stroke-width="1">
+            <path d="M0 60H600M0 140H600M0 220H600M0 300H600M90 0V360M210 0V360M330 0V360M450 0V360M560 0V360"/>
+          </g>
+          <path d="M-20 250 C120 230 200 200 300 166 S480 90 640 70" stroke="rgba(255,255,255,.28)" stroke-width="10" fill="none"/>
+          <path d="M300 -10 C305 80 296 160 300 380" stroke="rgba(255,255,255,.16)" stroke-width="6" fill="none"/>
+          <path d="M-20 330 C160 300 380 310 640 280" stroke="rgba(255,255,255,.12)" stroke-width="5" fill="none"/>
+          <text x="420" y="104" fill="rgba(255,255,255,.4)" font-size="13" font-family="Pretendard">보령북로</text>
+        </svg>
+        <div class="pin"><span class="liquid-glass-strong">에어로스페이스 본사</span><i></i></div>
+        <div class="map-links">
+          <a class="liquid-glass-strong hov" href="https://www.google.com/maps/dir/?api=1&amp;destination=%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84%20%EB%B3%B4%EB%A0%B9%EC%8B%9C%20%EB%B3%B4%EB%A0%B9%EB%B6%81%EB%A1%9C%2081" target="_blank" rel="noopener">구글 지도 <svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="liquid-glass-strong hov" href="https://map.naver.com/p/search/%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84%20%EB%B3%B4%EB%A0%B9%EC%8B%9C%20%EB%B3%B4%EB%A0%B9%EB%B6%81%EB%A1%9C%2081" target="_blank" rel="noopener">네이버 지도 <svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="liquid-glass-strong hov" href="https://map.kakao.com/link/search/%EC%B6%A9%EC%B2%AD%EB%82%A8%EB%8F%84%20%EB%B3%B4%EB%A0%B9%EC%8B%9C%20%EB%B3%B4%EB%A0%B9%EB%B6%81%EB%A1%9C%2081" target="_blank" rel="noopener">카카오맵 <svg class="i"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+      <ul class="info liquid-glass">
+        <li><div class="icon-box"><svg class="i"><use href="#i-pin"/></svg></div><div><small>주소</small>충청남도 보령시 보령북로 81 (대천동)<br/>주식회사 에어로스페이스</div></li>
+        <li><div class="icon-box"><svg class="i"><use href="#i-phone"/></svg></div><div><small>전화</small><span class="blank">대표번호 입력 예정</span></div></li>
+        <li><div class="icon-box"><svg class="i"><use href="#i-mail"/></svg></div><div><small>이메일</small><span class="blank">이메일 입력 예정</span></div></li>
+        <li><div class="icon-box"><svg class="i"><use href="#i-clock"/></svg></div><div><small>운영 시간</small><span class="blank">운영 시간 입력 예정</span></div></li>
+        <li><div class="icon-box"><svg class="i"><use href="#i-car"/></svg></div><div><small>길찾기</small>지도 위 구글 지도 · 네이버 지도 · 카카오맵 버튼으로 바로 길안내를 받을 수 있습니다. 방문 시 사전 연락 부탁드립니다.</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 푸터 ============ -->
+<style>
+  footer{position:relative;z-index:10;padding:0 max(4vw,16px) 2.5rem}
+  .foot{max-width:1180px;margin:0 auto;border-radius:1.75rem;padding:1.75rem 2rem;display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:center}
+  .foot p{font-family:'Pretendard';font-size:.8rem;line-height:1.8;color:rgba(255,255,255,.5)}
+</style>
+<footer id="foot">
+  <div class="foot liquid-glass">
+    <a href="#home" class="brand"><svg width="28" height="28"><use href="#logo"/></svg><span class="brand-name" style="font-size:1.2rem">aero space</span></a>
+    <p>주식회사 에어로스페이스 · 대표 이미진 · 사업자등록번호 122-87-04215<br/>충청남도 보령시 보령북로 81 (대천동) · © 2026 AERO SPACE Inc.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+  const models=[
+    {g:'platform',cat:'Platform',name:'DJI Matrice 400',img:'matrice-400',
+     d:'최대 59분 비행, 최대 6kg 페이로드. 회전형 LiDAR와 밀리미터파 레이더로 전선까지 감지하는 대형 산업용 플랫폼입니다.',
+     stats:[['59분','최대 비행시간'],['6 kg','최대 페이로드'],['49 km','최대 비행 거리'],['IP55','방진방수']],
+     uses:['전력선 점검','LiDAR 측량','수색·구조','대형 페이로드'],
+     specs:[['이륙 중량 (배터리 포함)','9,740 g'],['최대 이륙 중량','15.8 kg'],['최대 수평 속도','25 m/s'],['최대 호버링','53분'],['최대 이륙 고도','7,000 m'],['최대 풍속 저항','12 m/s'],['작동 온도','-20 ~ 50°C'],['크기 (펼침)','980 × 760 × 480 mm']]},
+    {g:'platform',cat:'Platform',name:'Matrice 350 RTK',img:'matrice-350-rtk',
+     d:'새로운 영상 전송 시스템과 효율적인 배터리, 강화된 안전 기능을 갖춘 검증된 RTK 플랫폼입니다.',
+     stats:[['55분','최대 비행시간'],['9.2 kg','최대 이륙 중량'],['IP55','방진방수'],['23 m/s','최대 수평 속도']],
+     uses:['측량·매핑','시설 점검','공공 안전','페이로드 운용'],
+     specs:[['기체 무게 (배터리 제외)','약 3.77 kg'],['최대 이륙 중량','9.2 kg'],['최대 풍속 저항','12 m/s'],['작동 온도','-20 ~ 50°C'],['크기 (펼침)','810 × 670 × 430 mm'],['크기 (접힘)','430 × 420 × 430 mm']]},
+    {g:'payload',cat:'LiDAR',name:'Zenmuse L3',img:'zenmuse-l3',vids:2,compat:['M400'],
+     d:'1535nm 장거리 LiDAR로 반사율 10% 대상도 최대 950 m까지 탐지. 1억 화소 RGB 매핑 카메라 2대와 고정밀 POS를 갖춘 차세대 항공 LiDAR입니다.',
+     stats:[['950 m', '최대 탐지 (10% 반사율)'], ['3 cm', '수직 정확도 (120 m)'], ['1.60 kg', '무게'], ['IP54', '방진방수']],
+     uses:['대규모 측량', '지형·산림 매핑', '전력선 모델링', '3D 디지털 트윈'],
+     specs:[['레이저 파장', '1535 nm'], ['탐지 거리', '700 m (350 kHz) / 950 m (100 kHz), 반사율 10%'], ['포인트 클라우드 두께', '1.2 cm@1σ (120 m)'], ['레이저 안전 등급', 'Class 1'], ['소비 전력', '64 W (일반) / 100 W (최대)'], ['크기', '192 × 162 × 202 mm'], ['호환 기체', 'Matrice 400 (L3 전용 짐벌 커넥터 필요)']]},
+    {g:'payload',cat:'LiDAR',name:'Zenmuse L2',img:'zenmuse-l2',vids:3,compat:['M400', 'M350 RTK'],
+     d:'프레임 방식 LiDAR와 고정밀 IMU, 4/3 CMOS RGB 매핑 카메라를 하나로. DJI Terra와 함께 3D 데이터 수집을 바로 시작할 수 있습니다.',
+     stats:[['250 m', '탐지 (10%, 100klx)'], ['24만 pts/s', '단일 리턴 속도'], ['905 g', '무게'], ['IP54', '방진방수']],
+     uses:['지형 측량', '건설 현장', '전력선 점검', '3D 모델링'],
+     specs:[['탐지 거리', '450 m (50%, 0klx) / 250 m (10%, 100klx)'], ['포인트 속도', '단일 24만 / 다중 리턴 120만 pts/s'], ['RGB 카메라', '4/3 CMOS, 20MP'], ['레이저 파장', '905 nm'], ['소비 전력', '28 W (일반) / 58 W (최대)'], ['크기', '155 × 128 × 176 mm'], ['호환 기체', 'Matrice 400, Matrice 350 RTK']]},
+    {g:'payload',cat:'Hybrid Camera',name:'Zenmuse H30 Series',img:'zenmuse-h30-series',vids:3,compat:['M400', 'M350 RTK'],
+     d:'광각·줌·적외선 열화상·레이저 거리계·NIR 보조광 5가지 모듈을 통합한 전천후 플래그십 멀티센서입니다.',
+     stats:[['40 MP', '줌 카메라'], ['48 MP', '광각 카메라'], ['920 g', '무게'], ['IP54', '방진방수']],
+     uses:['수색·구조', '시설 점검', '야간 감시', '공공 안전'],
+     specs:[['줌 카메라', '1/1.8\' CMOS 40MP, 등가 33.4–809.3 mm'], ['광각 카메라', '1/1.3\' CMOS 48MP, 등가 24 mm'], ['열화상 (H30T)', '비냉각 VOx'], ['레이저 거리계', '905 nm'], ['소비 전력', 'H30 26 W / H30T 28 W'], ['크기', '170 × 145 × 165 mm'], ['호환 기체', 'Matrice 400, Matrice 350 RTK']]},
+    {g:'payload',cat:'Photogrammetry',name:'Zenmuse P1',img:'zenmuse-p1',vids:2,compat:['M400', 'M350 RTK'],
+     d:'풀프레임 센서와 교환식 단초점 렌즈를 3축 짐벌에 담은 항공 사진측량 전용 카메라입니다.',
+     stats:[['45 MP', '풀프레임 센서'], ['4.4 μm', '픽셀 크기'], ['약 800 g', '무게'], ['IP4X', '방진']],
+     uses:['항공 사진측량', '정사영상', '3D 실사 모델', '지적·도시 계획'],
+     specs:[['센서', '35.9 × 24 mm 풀프레임, 45MP'], ['픽셀 크기', '4.4 μm'], ['렌즈', '교환식 단초점'], ['소비 전력', '20 W'], ['크기', '198 × 166 × 129 mm'], ['호환 기체', 'Matrice 400, Matrice 350 RTK, Matrice 300 RTK']]},
+    {g:'payload',cat:'Spotlight',name:'Zenmuse S1',img:'zenmuse-s1',vids:2,compat:['M400', 'M350 RTK'],
+     d:'멀티 페이로드 기체를 위한 DJI 첫 서치라이트. LEP 기술로 밝고 멀리 비추며 여러 조명 모드로 야간 수색·구조 현장을 밝힙니다.',
+     stats:[['LEP', '광원 기술'], ['760 g', '무게'], ['IP54', '방진방수'], ['2종', '호환 기체']],
+     uses:['야간 수색', '긴급 구조', '현장 조명', '공공 안전'],
+     specs:[['무게', '760 ± 10 g'], ['크기', '125 × 152 × 171 mm'], ['방진방수', 'IP54'], ['호환 기체', 'Matrice 400, Matrice 350 RTK, Matrice 300 RTK']]},
+    {g:'payload',cat:'Speaker',name:'Zenmuse V1',img:'zenmuse-v1',vids:2,compat:['M400', 'M350 RTK'],
+     d:'멀티 페이로드 기체를 위한 DJI 첫 스피커. 큰 음량과 긴 방송 거리로 공공 안전·재난 현장에서 안내 방송을 전합니다.',
+     stats:[['690 g', '무게'], ['IP54', '방진방수'], ['실시간', '음성 방송'], ['2종', '호환 기체']],
+     uses:['대피 안내', '재난 현장', '공공 안전', '수색·구조'],
+     specs:[['무게', '690 ± 10 g'], ['크기', '134 × 119 × 140 mm'], ['방진방수', 'IP54'], ['호환 기체', 'Matrice 400, Matrice 350 RTK, Matrice 300 RTK']]},
+    {g:'payload',cat:'Night Vision',name:'Zenmuse H20N',img:'zenmuse-h20n',vids:2,compat:['M350 RTK'],
+     d:'줌·광각 카메라에 스타라이트 센서를 넣고 듀얼 줌 열화상과 레이저 거리계를 더한 야간 특화 하이브리드 페이로드입니다.',
+     stats:[['스타라이트', '야간 줌·광각'], ['듀얼', '줌 열화상'], ['878 g', '무게'], ['905 nm', '레이저 거리계']],
+     uses:['야간 감시', '수색·구조', '국경·해안 감시', '시설 보안'],
+     specs:[['줌 카메라', '1/1.8\' CMOS 4MP, 등가 약 32.7–574.5 mm'], ['광각 카메라', '1/2.7\' CMOS 2MP'], ['열화상', '비냉각 VOx 2개 (등가 196 mm / 53 mm)'], ['레이저 거리계', '905 nm'], ['크기', '178 × 135 × 161 mm'], ['호환 기체', 'Matrice 350 RTK, Matrice 300 RTK']]},
+    {g:'payload',cat:'Hybrid Camera',name:'Zenmuse H20 Series',img:'zenmuse-h20-series',vids:2,compat:['M350 RTK'],
+     d:'줌·광각·레이저 거리계(H20T는 열화상까지)를 한 몸에 담은 DJI 첫 하이브리드 센서 페이로드입니다.',
+     stats:[['20 MP', '줌 카메라'], ['12 MP', '광각 카메라'], ['IP44', '방진방수'], ['H20T', '열화상 모델']],
+     uses:['시설 점검', '수색·구조', '공공 안전', '현장 기록'],
+     specs:[['줌 카메라', '1/1.7\' CMOS 20MP, 등가 31.7–556.2 mm'], ['광각 카메라', '1/2.3\' CMOS 12MP'], ['열화상 (H20T)', '비냉각 VOx, 등가 58 mm'], ['레이저 거리계', '905 nm'], ['무게', 'H20 678 g / H20T 828 g'], ['호환 기체', 'Matrice 350 RTK, Matrice 300 RTK']]},
+    {g:'integrated',cat:'Flagship',name:'DJI Matrice 5T',img:'matrice-5t',
+     d:'LiDAR·밀리미터파 레이더·비전 센서를 모두 갖춘 컴팩트 플래그십. IP55 방진방수, 1K 열화상으로 밤낮 없이 점검·수색에 투입됩니다.',
+     stats:[['59분','최대 비행시간'],['54분','최대 호버링'],['IP55','방진방수'],['23 m/s','최대 수평 속도']],
+     uses:['긴급 대응','시설 점검','측량','야간 수색'],
+     specs:[['이륙 중량','2,239 g'],['최대 이륙 중량','2,639 g'],['최대 페이로드','400 g'],['최대 비행 거리','45 km'],['최대 풍속 저항','12 m/s'],['최대 이륙 고도','7,000 m'],['작동 온도','-20 ~ 50°C'],['크기 (펼침)','408 × 507 × 191 mm']]},
+    {g:'integrated',cat:'Inspection',name:'DJI Matrice 4 Series',img:'matrice-4-series',
+     d:'Matrice 4T·4E로 구성된 컴팩트 멀티센서 시리즈. 레이저 거리 측정 기반 스마트 감지로 점검과 측량을 빠르게 합니다.',
+     stats:[['49분','최대 비행시간'],['42분','최대 호버링'],['35 km','최대 비행 거리'],['21 m/s','최대 수평 속도']],
+     uses:['열화상 점검 (4T)','측량·매핑 (4E)','수색·구조','공공 안전'],
+     specs:[['이륙 중량','1,219 g'],['최대 이륙 중량','1,420 g'],['최대 페이로드','200 g'],['최대 풍속 저항','12 m/s'],['작동 온도','-10 ~ 40°C'],['크기 (접힘)','260.6 × 113.7 × 138.4 mm']]},
+    {g:'integrated',cat:'Mapping',name:'DJI Mavic 3 Enterprise',img:'mavic-3-enterprise',
+     d:'기계식 셔터와 56배 줌 카메라, RTK 모듈로 센티미터급 정밀도를 내는 휴대형 엔터프라이즈 드론입니다.',
+     stats:[['45분','최대 비행시간'],['32 km','최대 비행 거리'],['56×','하이브리드 줌'],['915 g','기체 무게 (3E)']],
+     uses:['측량·매핑','시설 점검','열화상 (3T)','현장 기록'],
+     specs:[['최대 이륙 중량','1,050 g'],['메인 카메라 (3E)','4/3 CMOS, 20MP'],['메인 카메라 (3T)','1/2인치 CMOS, 48MP'],['열화상 (3T)','비냉각 VOx'],['최대 풍속 저항','12 m/s'],['작동 온도','-10 ~ 40°C'],['크기 (접힘)','221 × 96.3 × 90.3 mm']]},
+    {g:'dock',cat:'Dock',name:'DJI Dock 4',img:'dock-4',
+     d:'배터리를 자동으로 교체해 24시간 연속 운용이 가능한 도크. Matrice 5TD와 함께 무인 순찰·점검을 수행합니다.',
+     stats:[['45초','배터리 교체'],['10 km','최대 작전 반경'],['IP56','도크 방진방수'],['-40°C','최저 작동 온도']],
+     uses:['24시간 무인 순찰','시설 감시','긴급 출동','원격 점검'],
+     specs:[['도크 크기 (닫힘)','639 × 640 × 836 mm'],['배터리 충전','27분 (15→95%)'],['도크 작동 온도','-40 ~ 50°C'],['탑재 드론','Matrice 5TD'],['드론 최대 비행시간','59분'],['드론 최대 비행 거리','53 km'],['드론 방진방수','IP55']]},
+    {g:'dock',cat:'Dock Drone',name:'DJI Matrice 5TD',img:'matrice-5td',
+     d:'DJI Dock 4와 짝을 이루는 도크 전용 기체. 광각·적외선 카메라, 밀리미터파 레이더, LiDAR와 17종 객체를 감지하는 AI를 갖췄습니다.',
+     stats:[['59분','최대 비행시간'],['10 km','최대 작전 반경'],['IP55','방진방수'],['-40°C','최저 작동 온도']],
+     uses:['24시간 무인 순찰','AI 객체 감지','시설 감시','긴급 출동'],
+     specs:[['무게','2,600 g'],['최대 이륙 중량','3,050 g'],['최대 수평 속도','21 m/s'],['최대 비행 거리','53 km'],['최대 이륙 고도','6,500 m'],['최대 풍속 저항','12 m/s'],['작동 온도','-40 ~ 50°C'],['크기','393 × 477 × 230 mm (프로펠러 제외)']]},
+    {g:'dock',cat:'Dock Drone',name:'DJI Matrice 4D Series',img:'matrice-4d-series',
+     d:'Matrice 4D·4TD로 구성된 도크 운용 기체. Matrice 4 시리즈와 같은 카메라로 원격 자동 점검과 순찰을 수행합니다.',
+     stats:[['54분','최대 비행시간'],['10 km','최대 작전 반경'],['IP55','방진방수'],['43 km','최대 비행 거리']],
+     uses:['원격 자동 점검','열화상 순찰 (4TD)','측량 (4D)','시설 감시'],
+     specs:[['무게','1,850 g'],['최대 이륙 중량','2,090 g'],['최대 이륙 고도','6,500 m'],['최대 풍속 저항','12 m/s'],['작동 온도','-20 ~ 50°C'],['크기','377.7 × 416.2 × 212.5 mm (프로펠러 제외)']]},
+    {g:'logistics',cat:'Logistics',name:'DJI FlyCart 100',img:'flycart-100',
+     d:'듀얼 배터리 기준 최대 85kg 적재. 두 가지 페이로드 시스템을 바꿔 달 수 있는 대형 물류 드론입니다.',
+     stats:[['85 kg','최대 적재 (듀얼)'],['170 kg','최대 이륙 중량'],['IP55','방진방수'],['20 m/s','최대 수평 속도']],
+     uses:['산간 물자 수송','도서 지역 배송','건설 자재 운반','긴급 구호'],
+     specs:[['기체 무게','55.2 kg (리프팅) / 60.2 kg (윈치)'],['최대 비행 거리','12 km (듀얼, 149.9 kg 이하)'],['최대 비행시간','14분 (듀얼, 149.9 kg 이하)'],['최대 풍속 저항','12 m/s'],['작동 온도','-20 ~ 40°C'],['크기 (펼침)','3,220 × 3,224 × 975 mm']]}
+  ];
+  // 가격 (부가세 포함, 원) — 출처: mgitmall.com DJI Enterprise 카테고리. 0 또는 없음 = 가격 문의
+  const PRICES={
+    'matrice-400':[['KR SP Plus Combo',12100000]],
+    'zenmuse-l3':[['기본',22385000]],
+    'zenmuse-l2':[['기본',11284900]],
+    'zenmuse-h30-series':[['Zenmuse H30',5097000],['Zenmuse H30T (열화상)',15627000]],
+    'zenmuse-p1':[['기본',7025000]],
+    'zenmuse-s1':[['기본',1716000]],
+    'zenmuse-v1':[['기본',1298000]],
+    'zenmuse-h20-series':[['Zenmuse H20',3400000],['Zenmuse H20T (열화상)',13020000]],
+    'matrice-5t':[['SP Plus (Care Plus 포함)',11622600]],
+    'matrice-4-series':[['Matrice 4E 측량 · SP Plus (Care Plus 포함)',7000000],['Matrice 4T 열화상 · SP Plus (Care Plus 포함)',9250000]],
+    'dock-4':[['KR SP Plus',18374400]],
+    'matrice-5td':[['+ O4 Ground Station · SP Plus',14171800],['+ O4 Ground Station + AP1 · SP Plus',14689900]],
+    'matrice-4d-series':[['Matrice 4D · SP Plus',7130000],['Matrice 4D + RC Plus 2 Enterprise · SP Plus+',9521000],['Matrice 4TD · SP Plus',9890000],['Matrice 4TD + RC Plus 2 Enterprise · SP Plus+',12400000]]
+  };
+  models.forEach(m=>m.opts=PRICES[m.img]||null);
+  // 추가 구성품 (부가세 포함, 원) — 출처: mgitmall.com
+  const ACC={
+    tb100:['TB100 인텔리전트 플라이트 배터리',1820500], tb100c:['TB100C 테더드 배터리',2150500], bs100:['BS100 인텔리전트 배터리 스테이션',1522400],
+    m400dual:['Matrice 400 듀얼 짐벌 커넥터',290400], m400care:['Matrice 400 Care Plus 1년',1100000], skyport3:['SkyPort V3 어댑터 세트',524700], eport2:['E-Port V2 동축 케이블 키트',211200],
+    rcp2:['RC Plus 2 Enterprise 조종기',1900000], rcp:['RC Plus 조종기',1900000], drtk3:['D-RTK 3 다기능 스테이션',2112000], drtk3pole:['D-RTK 3 측량 폴·삼각대 키트',418000], manifold3:['Manifold 3 온보드 컴퓨터',1947000],
+    tb65:['TB65 인텔리전트 배터리',1110000], wb37:['WB37 인텔리전트 배터리 (조종기용)',84240], m350care:['Matrice 350 RTK Care Plus 1년',2000000], m350basic:['Matrice 350 RTK Care Basic 1년',1000000],
+    m5bat:['Matrice 5 시리즈 배터리',651200], m5hub:['Matrice 5 시리즈 충전 허브 (515W)',139700], m5prop:['Matrice 5 시리즈 프로펠러',33000], m5ice:['Matrice 5 시리즈 방빙 프로펠러',51700], al2:['AL2 스포트라이트',684200], as2:['AS2 스피커',481800],
+    m4bat:['Matrice 4 시리즈 배터리',253000], m4hub:['Matrice 4 시리즈 충전 허브 (200W)',129700], usbc100:['100W USB-C 전원 어댑터',72900], care4t:['Care Enterprise Plus (Matrice 4T)',995500], care4e:['Care Enterprise Plus (Matrice 4E)',913000], al1:['AL1 스포트라이트',418000], as1:['AS1 스피커',319000],
+    td5bat:['Matrice 5TD 배터리',729300], td5ice:['Matrice 5TD 저소음 방빙 프로펠러',42900], al2d:['AL2D + AS2D + 액세서리 마운트 번들',926200], ap1:['AP1 + 액세서리 마운트 번들',540100], o4gs:['O4 Ground Station',3256000], drtk3relay:['D-RTK 3 릴레이 고정 배치 버전',3256000],
+    d4bat:['Matrice 4D 시리즈 배터리',407300], d4hub:['Matrice 4D 시리즈 240W 충전 허브',129700], pa240:['240W 전원 어댑터',198000], d4case:['Matrice 4D 시리즈 휴대용 하드케이스',198000], care4td:['Matrice 4TD Care Plus 1년',1290000], care4d:['Matrice 4D Care Plus 1년',930000],
+    h30care:['H30 Care Plus 1년',847000], h30basic:['H30 Care Basic 1년',429000], h30tcare:['H30T Care Plus 1년',2607000], h30tbasic:['H30T Care Basic 1년',1320000], h30tnd:['H30T IR ND 필터',200000],
+    l2care:['L2 Care Plus 1년',3640000], l2basic:['L2 Care Basic 1년',1820000]
+  };
+  const ADDONS={
+    'matrice-400':['tb100','tb100c','bs100','rcp2','m400dual','m400care','drtk3','drtk3pole','manifold3','skyport3','eport2'],
+    'matrice-350-rtk':['tb65','wb37','rcp','m350care','m350basic','drtk3','drtk3pole','manifold3'],
+    'matrice-5t':['m5bat','m5hub','m5prop','m5ice','al2','as2','drtk3'],
+    'matrice-4-series':['m4bat','m4hub','usbc100','al1','as1','care4t','care4e','drtk3'],
+    'dock-4':['td5bat','o4gs','drtk3relay','al2d','ap1'],
+    'matrice-5td':['td5bat','td5ice','al2d','ap1'],
+    'matrice-4d-series':['d4bat','d4hub','pa240','d4case','care4td','care4d'],
+    'zenmuse-h30-series':['h30care','h30basic','h30tcare','h30tbasic','h30tnd'],
+    'zenmuse-l2':['l2care','l2basic']
+  };
+  const won=n=>n.toLocaleString('ko-KR')+'원';
+  const priceLabel=m=>!m.opts?'가격 문의':m.opts.length>1?won(Math.min(...m.opts.map(o=>o[1])))+'~':won(m.opts[0][1]);
+  const groups=[
+    ['platform','01','페이로드 플랫폼','페이로드를 바꿔 달아 한 기체로 측량·점검·수색까지 수행합니다.','big'],
+    ['payload','02','페이로드','Matrice 400 · Matrice 350 RTK에 장착하는 Zenmuse 페이로드입니다.','small'],
+    ['integrated','03','일체형 카메라 기체','카메라가 기체에 통합되어 바로 꺼내 운용할 수 있습니다.',''],
+    ['dock','04','도크 & 도크 전용 기체','도크와 전용 기체로 사람 없이 24시간 자동 운용합니다.',''],
+    ['logistics','05','물류 드론','산간·도서 지역 물자 운송을 위한 대형 물류 드론입니다.','']];
+  const tabEl=document.getElementById('tabs'),grid=document.getElementById('grid');
+  const card=m=>`
+      <article class="ac liquid-glass" data-id="${m.img}" tabindex="0" role="button" aria-label="${m.name} 상세 보기">
+        <div class="art${m.photo?' photo':''}"><img src="assets/aircraft/${m.img}.webp" alt="${m.name}" loading="lazy"/></div>
+        <div class="cat">${m.cat}</div><h3>${m.name}</h3><p>${m.d}</p>
+        <div class="price${m.opts?'':' ask'}">${priceLabel(m)}${m.opts?'<small>VAT 포함</small>':''}</div>
+        ${m.compat?`<div class="compat">${m.compat.map(c=>`<span>${c} 호환</span>`).join('')}</div>`:''}
+        <div class="acts"><a href="#${m.img}" class="buy liquid-glass hov">상세 보기 <span class="icon-box"><svg class="i"><use href="#i-arrow"/></svg></span></a><button class="add" data-add="${m.img}" aria-label="${m.name} 장바구니에 담기"><svg class="i"><use href="#i-plus"/></svg>${m.opts&&m.opts.length>1?'옵션 선택':'담기'}</button></div>
+      </article>`;
+  grid.innerHTML=groups.map(([g,no,t,sub,size])=>`
+    <section class="grp" id="grp-${g}">
+      <div class="grp-h"><span class="no">${no}</span><h3>${t}</h3><p>${sub}</p></div>
+      <div class="grid ${size}">${models.filter(m=>m.g===g).map(card).join('')}</div>
+    </section>`).join('');
+  tabEl.innerHTML=groups.map(([g,no,t])=>`<a class="tab liquid-glass" href="#grp-${g}" data-g="${g}">${t}</a>`).join('');
+
+  const ov=document.getElementById('overlay');
+  const open=()=>ov.classList.add('open'),close=()=>ov.classList.remove('open');
+  document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',open));
+  ov.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+  const map=document.getElementById('map');
+  if(!/claude\.ai|claudeusercontent|claude\.site/.test(location.hostname)&&location.protocol.startsWith('http')){
+    const f=document.createElement('iframe');
+    f.src='https://maps.google.com/maps?q='+encodeURIComponent(map.dataset.q)+'&hl=ko&z=16&output=embed';
+    f.loading='lazy';f.title='에어로스페이스 위치 (구글 지도)';f.referrerPolicy='no-referrer-when-downgrade';
+    map.prepend(f);map.classList.add('live');
+  }
+  const nav=document.getElementById('topnav');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 제목을 줄 단위로 감싸 마스크 리빌
+  document.querySelectorAll('.sec h2').forEach(h=>{
+    h.innerHTML=h.innerHTML.split(/<br\s*\/?>/i).map(l=>`<span class="ln"><span>${l}</span></span>`).join('');
+    h.querySelectorAll('.ln>span').forEach((sp,i)=>sp.style.transitionDelay=(.35+i*.12)+'s');
+  });
+  const revObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target)}}),{threshold:.05});
+  const stgObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');stgObs.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -4% 0px'});
+  const stagger=()=>document.querySelectorAll('.value,.biz-card,.ac,.facts,.info li,.map,.tab').forEach(el=>{
+    if(el.classList.contains('stg'))return;
+    const sib=[...el.parentElement.children].filter(c=>c.tagName===el.tagName);
+    el.classList.add('stg');el.style.transitionDelay=(.25+Math.min(sib.indexOf(el),7)*.09)+'s';stgObs.observe(el);
+  });
+  stagger();
+  tabEl.addEventListener('click',e=>{const a=e.target.closest('a[data-g]');if(!a)return;e.preventDefault();
+    const t=document.getElementById('grp-'+a.dataset.g);if(lenis)lenis.scrollTo(t,{offset:-90,duration:1.4});else t.scrollIntoView({behavior:'smooth'})});
+  // 들어올 때마다 리빌 효과를 다시 재생
+  const replay=v=>v.querySelectorAll('.reveal,.stg').forEach(el=>{
+    el.classList.remove('in');(el.classList.contains('stg')?stgObs:revObs).observe(el);
+  });
+
+  // 부드러운 관성 스크롤 (페이지 안에서)
+  let lenis=null;
+  if(!reduce&&window.Lenis)lenis=new Lenis({duration:1.35,easing:t=>1-Math.pow(1-t,4),smoothWheel:true,wheelMultiplier:.9});
+  const bar=document.getElementById('progress');
+  const tick=time=>{
+    if(lenis)lenis.raf(time);
+    const max=document.documentElement.scrollHeight-innerHeight;
+    bar.style.transform=`scaleX(${max>0?scrollY/max:0})`;
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+
+  // ---------- 페이지 라우터: 영상은 그대로, 화면만 교체 ----------
+  const views=['home','about','business','aircraft','contact'];
+  // 페이지마다 '카메라'가 지구를 다른 각도로 바라봄
+  const cam={home:'scale(1) rotate(0deg)',about:'scale(1.18) translate(-3%,-2%) rotate(-4deg)',business:'scale(1.3) translate(2%,-4%) rotate(3deg)',aircraft:'scale(1.42) translate(-2%,-6%) rotate(-6deg)',contact:'scale(1.12) translate(3%,2%) rotate(5deg)'};
+  const bgv=document.getElementById('cam'),foot=document.getElementById('foot'),links=[...document.querySelectorAll('.links a')];
+  let cur=null,busy=null;
+  const show=(id,animate)=>{
+    const next=document.getElementById(id);
+    next.classList.add('active');
+    document.body.classList.toggle('home',id==='home');
+    nav.classList.toggle('show',id!=='home');
+    links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+    document.title=next.dataset.title;
+    if(lenis)lenis.scrollTo(0,{immediate:true,force:true});else scrollTo(0,0);
+    if(!reduce)bgv.style.transform=cam[id];
+    if(animate&&!reduce){
+      next.classList.add('frost0','v-in');clearTimeout(inT);
+      inT=setTimeout(()=>{next.classList.remove('v-in');requestAnimationFrame(()=>next.classList.remove('frost0'))},1000);
+      foot.classList.remove('fade');void foot.offsetWidth;foot.classList.add('fade');
+    }
+    replay(next);cur=id;
+  };
+  const go=()=>{
+    const h=location.hash.slice(1);
+    const mi=models.findIndex(m=>m.img===h);
+    if(mi>-1){ if(cur!=='aircraft'){routeTo('aircraft');setTimeout(()=>openDM(mi),cur?900:200)} else openDM(mi); return }
+    if(dmOpen)closeDM(false);
+    routeTo(views.includes(h)?h:'home');
+  };
+  let target=null,inT=null;
+  const routeTo=id=>{
+    if(id===(target??cur))return;
+    document.getElementById('overlay').classList.remove('open');
+    if(!cur||reduce){if(cur)document.getElementById(cur).classList.remove('active');show(id,false);return}
+    clearTimeout(busy);clearTimeout(inT);
+    const old=document.getElementById(cur);
+    document.querySelectorAll('.view').forEach(v=>{if(v!==old)v.classList.remove('active','v-in','v-out','frost0')});
+    target=id;
+    old.classList.remove('v-in');old.classList.add('frost0');
+    if(!reduce)bgv.style.transform=cam[id];
+    busy=setTimeout(()=>{old.classList.add('v-out');
+      busy=setTimeout(()=>{old.classList.remove('active','v-out','frost0');target=null;show(id,true)},560)},240);
+  };
+  // ---------- 기체 상세 팝업 ----------
+  const dm=document.getElementById('dm'),$=id=>document.getElementById(id);
+  const vid=$('dmVid'),swap=$('dmSwap'),stage=$('dmStage'),dmImg=$('dmImg');
+  let dmOpen=false,dmIdx=0,vIdx=0,dmOpt=0,addSel={},redrawAdd=()=>{};
+  const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const setVid=k=>{
+    vIdx=k;const m=models[dmIdx];
+    vid.poster=`assets/videos/${m.img}-${k+1}.jpg`;vid.src=`assets/videos/${m.img}-${k+1}.mp4`;
+    vid.play().catch(()=>{});setPlayIco();
+    $('dmThumbs').querySelectorAll('button').forEach((b,i)=>b.classList.toggle('on',i===k));
+  };
+  const setPlayIco=()=>{$('dmPlayIco').innerHTML=`<use href="#i-${vid.paused?'play':'pause'}"/>`;$('dmPlay').setAttribute('aria-label',vid.paused?'재생':'일시정지')};
+  vid.addEventListener('play',setPlayIco);vid.addEventListener('pause',setPlayIco);
+  $('dmPlay').addEventListener('click',()=>vid.paused?vid.play():vid.pause());
+  const fill=i=>{
+    dmIdx=i;const m=models[i],n=models.length;
+    dmImg.src=`assets/aircraft/${m.img}.webp`;dmImg.alt=m.name;
+    $('dmCrumb').textContent=`Aircraft · ${String(i+1).padStart(2,'0')} / ${n}`;
+    $('dmCat').textContent=m.cat;$('dmName').textContent=m.name;$('dmDesc').textContent=m.d;
+    $('dmStats').innerHTML=m.stats.map(([v,l])=>`<div class="stat liquid-glass"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+    $('dmUses').innerHTML=(m.compat?m.compat.map(c=>`<span>${esc(c)} 호환</span>`):[]).concat(m.uses.map(u=>`<span>${esc(u)}</span>`)).join('');
+    stage.classList.toggle('photo',!!m.photo);
+    dmOpt=0;const drawOpts=()=>{
+      const o=m.opts;$('dmPrice').className='dm-price'+(o?'':' ask');
+      $('dmPrice').innerHTML=o?`${won(o[dmOpt][1])}<small>VAT 포함</small>`:'가격 문의 · 상담 시 안내';
+      $('dmOpts').innerHTML=o&&o.length>1?o.map(([l,v],k)=>`<button type="button" data-o="${k}" aria-pressed="${k===dmOpt}"><span>${esc(l)}</span><b>${won(v)}</b></button>`).join(''):'';
+    };drawOpts();
+    $('dmOpts').onclick=e=>{const b=e.target.closest('[data-o]');if(b){dmOpt=+b.dataset.o;drawOpts();drawAdd();if(typeof paint==='function')try{paint()}catch(x){}}};
+    addSel={};const list=ADDONS[m.img]||[];
+    const drawAdd=()=>{
+      $('dmAddons').innerHTML=list.length?`<h4>추가 구성품 <small>필요한 만큼 수량을 고르세요</small></h4><ul>${list.map(a=>{const [nm,pr]=ACC[a],q=addSel[a]||0;return `<li class="${q?'on':''}" data-a="${a}"><span>${esc(nm)}</span><em>${won(pr)}</em><div class="qty"><button data-aq="-1" aria-label="${esc(nm)} 줄이기">−</button><output>${q}</output><button data-aq="1" aria-label="${esc(nm)} 늘리기">+</button></div></li>`}).join('')}</ul>`:'';
+      const base=m.opts?m.opts[dmOpt][1]:0,extra=list.reduce((t,a)=>t+(addSel[a]||0)*ACC[a][1],0),cnt=Object.values(addSel).reduce((a,b)=>a+b,0);
+      $('dmSum').style.display=(m.opts||cnt)?'':'none';
+      $('dmSum').innerHTML=`<span>선택 합계${cnt?` · 구성품 ${cnt}개`:''}${m.opts?'':' (본품 가격 문의 별도)'}</span><b>${won(base+extra)}</b>`;
+    };drawAdd();
+    $('dmAddons').onclick=e=>{const b=e.target.closest('[data-aq]');if(!b)return;const a=b.closest('li').dataset.a;
+      addSel[a]=Math.max(0,(addSel[a]||0)+Number(b.dataset.aq));if(!addSel[a])delete addSel[a];
+      const sc=$('dmAddons').querySelector('ul')?.scrollTop||0;drawAdd();const u=$('dmAddons').querySelector('ul');if(u)u.scrollTop=sc};
+    redrawAdd=drawAdd;
+    $('dmSpecs').innerHTML=m.specs.map(([k,v])=>`<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
+    $('dmThumbs').innerHTML=[...Array(m.vids||3).keys()].map(k=>`<button aria-label="영상 ${k+1}"><img src="assets/videos/${m.img}-${k+1}.jpg" alt="" loading="lazy"/></button>`).join('');
+    $('dmThumbs').querySelectorAll('button').forEach((b,k)=>b.addEventListener('click',()=>setVid(k)));
+    $('dmPrevName').textContent=models[(i-1+n)%n].name;$('dmNextName').textContent=models[(i+1)%n].name;
+    document.title=`${m.name} · AERO SPACE`;
+    setVid(0);
+    if(typeof paint==='function')try{paint()}catch(e){}
+  };
+  const openDM=i=>{
+    if(dmOpen&&i===dmIdx)return;
+    if(dmOpen){ // 다른 기체로 넘길 때: 옆으로 스르륵
+      const dir=(i>dmIdx)?1:-1;swap.style.setProperty('--dx',(-40*dir)+'px');swap.classList.add('out');
+      setTimeout(()=>{fill(i);dm.querySelector('.dm-body').scrollTop=0;swap.style.setProperty('--dx',(40*dir)+'px');
+        requestAnimationFrame(()=>{swap.classList.remove('out')})},330);
+      return;
+    }
+    fill(i);dm.querySelector('.dm-body').scrollTop=0;
+    dmOpen=true;dm.classList.add('open');document.body.classList.add('dm-lock');if(lenis)lenis.stop();
+    setTimeout(()=>dm.querySelector('[data-dm-close].round').focus({preventScroll:true}),50);
+  };
+  const closeDM=(push=true)=>{
+    if(!dmOpen)return;dmOpen=false;dm.classList.remove('open');document.body.classList.remove('dm-lock');if(lenis)lenis.start();
+    vid.pause();setTimeout(()=>{if(!dmOpen){vid.removeAttribute('src');vid.load()}},450);
+    document.title=document.getElementById('aircraft').dataset.title;
+    if(push&&location.hash!=='#aircraft')history.pushState(null,'','#aircraft');
+  };
+  const step=d=>{location.hash=models[(dmIdx+d+models.length)%models.length].img};
+  ['dmPrev','dmPrev2'].forEach(x=>$(x).addEventListener('click',()=>step(-1)));
+  ['dmNext','dmNext2'].forEach(x=>$(x).addEventListener('click',()=>step(1)));
+  dm.querySelectorAll('[data-dm-close]').forEach(b=>b.addEventListener('click',()=>closeDM()));
+  $('dmBuy').addEventListener('click',()=>{dmOpen=false;dm.classList.remove('open');document.body.classList.remove('dm-lock');if(lenis)lenis.start();vid.pause()});
+  document.addEventListener('keydown',e=>{
+    if(!dmOpen)return;
+    if(e.key==='Escape')closeDM();else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);
+  });
+  // 카드 전체 클릭으로 열기
+  grid.addEventListener('click',e=>{
+    if(e.target.closest('a'))return;const c=e.target.closest('.ac');if(c)location.hash=c.dataset.id;
+  });
+  grid.addEventListener('keydown',e=>{const c=e.target.closest('.ac');if(c&&(e.key==='Enter'||e.key===' ')&&e.target===c){e.preventDefault();location.hash=c.dataset.id}});
+  // 누끼 이미지가 마우스를 따라 살짝 기울어짐
+  if(!reduce&&matchMedia('(hover:hover)').matches){
+    stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      dmImg.style.transform=`rotateY(${x*18}deg) rotateX(${-y*14}deg) scale(1.04)`});
+    stage.addEventListener('pointerleave',()=>dmImg.style.transform='');
+  }
+
+  // ---------- 장바구니 (견적 요청) ----------
+  const QUOTE_EMAIL='';           // ← 견적을 받을 회사 이메일을 넣으면 '견적 요청 보내기'가 메일로 연결됩니다
+  const KEY='aerospace-cart-v1';
+  const byId=Object.fromEntries(models.map(m=>[m.img,m]));
+  let cart={};   // 키: '제품id::옵션번호' → 수량
+  try{cart=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){cart={}}
+  for(const k of Object.keys(cart)){ // 예전 형식(옵션 없음) 변환 + 정리
+    if(k.startsWith('acc::')){if(!ACC[k.slice(5)]||!(cart[k]>0))delete cart[k];continue}
+    const [id,o]=k.split('::');const nk=`${id}::${o||0}`;
+    if(!byId[id]||!(cart[k]>0)){delete cart[k];continue}
+    if(nk!==k){cart[nk]=(cart[nk]||0)+cart[k];delete cart[k]}
+  }
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}};
+  const cartEl=$('cart'),listEl=$('cartList'),msg=$('cartMsg');
+  const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+  const info=k=>{
+    if(k.startsWith('acc::')){const [nm,pr]=ACC[k.slice(5)];return {acc:1,name:nm,sub:'추가 구성품',opt:'',unit:pr}}
+    const [id,o]=k.split('::'),m=byId[id],opt=m.opts?m.opts[+o]||m.opts[0]:null;
+    return {m,id,name:m.name,sub:(opt&&m.opts.length>1?opt[0]:m.cat),opt:opt&&m.opts.length>1?opt[0]:'',unit:opt?opt[1]:0}};
+  const totals=()=>{let sum=0,ask=0;for(const k in cart){const x=info(k);if(x.unit)sum+=x.unit*cart[k];else ask+=cart[k]}return {sum,ask}};
+  const paint=()=>{
+    const keys=Object.keys(cart),n=count();
+    document.querySelectorAll('[data-cart-n]').forEach(e=>e.textContent=n);
+    document.querySelectorAll('[data-add]').forEach(b=>{const m=byId[b.dataset.add];if(m.opts&&m.opts.length>1)return;
+      const on=keys.some(k=>k.startsWith(m.img+'::'));b.classList.toggle('on',on);b.lastChild.textContent=on?'담김':'담기'});
+    const cur=models[dmIdx];if(cur)$('dmAdd').firstChild.textContent=cart[`${cur.img}::${dmOpt}`]?'하나 더 담기 ':'장바구니 담기 ';
+    const t=totals();
+    $('cartSum').textContent=`${keys.length}건 · ${n}개`;
+    $('cartTotal').textContent=t.sum?won(t.sum):'-';
+    $('cartAsk').textContent=t.ask?`가격 문의 제품 ${t.ask}개는 합계에서 빠져 있어요 · `:'';
+    $('cartSend').disabled=!keys.length;
+    listEl.innerHTML=keys.length?keys.map(k=>{const x=info(k),unit=x.unit;return `
+      <div class="ci liquid-glass" data-k="${k}">
+        ${x.acc?'<div class="acc-ic"><svg class="i"><use href="#i-plus"/></svg></div>':`<img src="assets/aircraft/${x.id}.webp" alt=""/>`}
+        <div><b>${esc(x.name)}</b><span>${esc(x.sub)}</span>
+          <span class="pr">${unit?won(unit*cart[k]):'가격 문의'}</span>
+          <div class="qty"><button data-q="-1" aria-label="수량 줄이기">−</button><output>${cart[k]}</output><button data-q="1" aria-label="수량 늘리기">+</button></div></div>
+        <button class="rm" data-rm aria-label="${esc(x.name)} 빼기"><svg class="i"><use href="#i-trash"/></svg></button>
+      </div>`}).join(''):`<div class="empty"><svg class="i"><use href="#i-bag"/></svg><p>아직 담은 제품이 없어요.</p><a href="#aircraft" data-cart-close>제품 보러 가기</a></div>`;
+  };
+  const bump=()=>document.querySelectorAll('[data-cart-n]').forEach(e=>{e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');setTimeout(()=>e.classList.remove('bump'),350)});
+  let tt;const toast=t=>{$('toastTxt').textContent=t;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),2600)};
+  const add=(id,o=0,extra={})=>{const k=`${id}::${o}`;cart[k]=(cart[k]||0)+1;let c=0;
+    for(const a in extra){if(extra[a]>0){cart['acc::'+a]=(cart['acc::'+a]||0)+extra[a];c+=extra[a]}}
+    save();paint();bump();const x=info(k);toast(`${x.name}${x.opt?' ('+x.opt+')':''}${c?` + 구성품 ${c}개`:''}을(를) 담았어요`)};
+  const openCart=()=>{msg.textContent='';cartEl.classList.add('open');document.body.classList.add('dm-lock');if(lenis)lenis.stop();$('toast').classList.remove('show')};
+  const closeCart=()=>{cartEl.classList.remove('open');if(!dmOpen){document.body.classList.remove('dm-lock');if(lenis)lenis.start()}};
+  document.querySelectorAll('[data-cart]').forEach(b=>b.addEventListener('click',openCart));
+  $('toastOpen').addEventListener('click',openCart);
+  cartEl.addEventListener('click',e=>{if(e.target.closest('[data-cart-close]'))closeCart()});
+  // 카드의 담기: 옵션이 여러 개면 상세 팝업을 열어 고르게 함
+  grid.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;e.stopPropagation();
+    const m=byId[b.dataset.add];if(m.opts&&m.opts.length>1)location.hash=m.img;else add(m.img,0)},true);
+  $('dmAdd').addEventListener('click',()=>{add(models[dmIdx].img,dmOpt,addSel);addSel={};redrawAdd()});
+  listEl.addEventListener('click',e=>{
+    const row=e.target.closest('.ci');if(!row)return;const k=row.dataset.k;
+    const q=e.target.closest('[data-q]');
+    if(q){cart[k]=Math.max(0,cart[k]+Number(q.dataset.q));if(!cart[k])delete cart[k]}
+    else if(e.target.closest('[data-rm]'))delete cart[k];
+    else return;
+    save();paint();
+  });
+  $('cartClear').addEventListener('click',()=>{if(!count())return;cart={};save();paint();msg.textContent='장바구니를 비웠어요.'});
+  const quote=()=>{
+    const f=new FormData($('qf')),t=totals();
+    const lines=Object.keys(cart).map((k,i)=>{const x=info(k);return `${i+1}. ${x.acc?'(구성품) ':''}${x.name}${x.opt?' ['+x.opt+']':''} × ${cart[k]}  —  ${x.unit?won(x.unit*cart[k]):'가격 문의'}`});
+    return `[에어로스페이스 견적 요청]\n\n■ 요청 제품\n${lines.join('\n')}\n\n합계 (VAT 포함): ${t.sum?won(t.sum):'-'}${t.ask?`\n※ 가격 문의 제품 ${t.ask}개 별도`:''}\n\n■ 요청자\n회사·기관: ${f.get('org')||'-'}\n담당자: ${f.get('name')||'-'}\n연락처: ${f.get('tel')||'-'}\n이메일: ${f.get('email')||'-'}\n\n■ 요청 사항\n${f.get('memo')||'-'}`;
+  };
+  $('cartCopy').addEventListener('click',async()=>{
+    if(!count()){msg.textContent='먼저 제품을 담아 주세요.';return}
+    try{await navigator.clipboard.writeText(quote());msg.textContent='견적 내용을 복사했어요. 메일·문자에 붙여 넣어 보내 주세요.'}
+    catch(e){msg.textContent='복사가 막혀 있어요. 아래 내용을 직접 선택해 복사해 주세요.';console.log(quote())}
+  });
+  $('cartSend').addEventListener('click',()=>{
+    const f=$('qf');
+    if(!f.name.value.trim()||!f.tel.value.trim()){msg.textContent='담당자와 연락처를 입력해 주세요.';(f.name.value.trim()?f.tel:f.name).focus();return}
+    if(!QUOTE_EMAIL){msg.textContent='견적 받을 이메일이 아직 설정되지 않았어요. ‘견적 내용 복사’를 이용해 주세요.';return}
+    location.href=`mailto:${QUOTE_EMAIL}?subject=${encodeURIComponent('[견적 요청] '+(f.org.value||f.name.value))}&body=${encodeURIComponent(quote())}`;
+    msg.textContent=`메일 앱이 열려요. 열리지 않으면 ${QUOTE_EMAIL} 로 ‘견적 내용 복사’ 내용을 보내 주세요.`;
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cartEl.classList.contains('open')){e.stopImmediatePropagation();closeCart()}},true);
+  paint();
+
+  {
+    let [A,B]=document.querySelectorAll('#cam video'),busyV=false;
+    const step=()=>{
+      if(!busyV&&A.duration&&A.currentTime>A.duration-0.5){
+        busyV=true;B.currentTime=0;
+        B.play().then(()=>{B.classList.add('on');A.classList.remove('on');
+          setTimeout(()=>{A.pause();[A,B]=[B,A];busyV=false},500)}).catch(()=>{A.currentTime=0;busyV=false});
+      }
+      requestAnimationFrame(step);
+    };
+    A.play().catch(()=>{});requestAnimationFrame(step);
+  }
+
+  addEventListener('hashchange',go);
+  go();
+}
+</script>
+</body>
+</html>
