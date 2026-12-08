@@ -27,10 +27,11 @@
   :focus-visible{outline:2px solid rgba(255,255,255,.8);outline-offset:3px}
 
   /* 배경 영상 — 녹색을 빼고 은색 톤으로 */
-  .bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,hsl(0 0% 24%),hsl(0 0% 4%) 70%)}
+  .bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:#04060b}
   .bg .cam{position:absolute;inset:0;will-change:transform;transform:translateZ(0)}
-  .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s linear}
+  .bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:1}
   .bg video.on{opacity:1}
+  .bg video.front{z-index:2;transition:opacity .45s ease}
   .bg::after{content:"";position:absolute;inset:0;background:rgba(6,12,28,.12)}
   .bg::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 120% 90% at 50% 40%,transparent 55%,rgba(2,5,14,.4) 100%)}
 
@@ -58,7 +59,7 @@
 <body>
 
 <div class="progress" id="progress"></div>
-<div class="bg" id="bg"><div class="cam" id="cam"><video class="bgv on" autoplay muted playsinline preload="auto" src="assets/hero.mp4"></video><video class="bgv" muted playsinline preload="auto" src="assets/hero.mp4" aria-hidden="true"></video></div></div>
+<div class="bg" id="bg"><div class="cam" id="cam"><video class="bgv on front" autoplay muted playsinline preload="auto" src="assets/hero.mp4"></video><video class="bgv" muted playsinline preload="auto" src="assets/hero.mp4" aria-hidden="true"></video></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="logo" viewBox="0 0 64 64">
@@ -1094,10 +1095,15 @@
   {
     let [A,B]=document.querySelectorAll('#cam video'),busyV=false;
     const step=()=>{
-      if(!busyV&&A.duration&&A.currentTime>A.duration-0.5){
+      if(!busyV&&A.duration&&A.currentTime>A.duration-0.55){
         busyV=true;B.currentTime=0;
-        B.play().then(()=>{B.classList.add('on');A.classList.remove('on');
-          setTimeout(()=>{A.pause();[A,B]=[B,A];busyV=false},500)}).catch(()=>{A.currentTime=0;busyV=false});
+        const fadeIn=()=>{ // 새 영상의 첫 장면이 실제로 그려진 뒤에만 위에서 서서히 덮음
+          A.classList.remove('front');B.classList.add('front');
+          requestAnimationFrame(()=>B.classList.add('on'));
+          setTimeout(()=>{A.classList.remove('on');A.pause();[A,B]=[B,A];busyV=false},520);
+        };
+        B.play().then(()=>{B.requestVideoFrameCallback?B.requestVideoFrameCallback(()=>fadeIn()):setTimeout(fadeIn,60)})
+          .catch(()=>{A.currentTime=0;busyV=false});
       }
       requestAnimationFrame(step);
     };
